@@ -12,12 +12,14 @@ export const Wordmark = ({ className, compact = false }: WordmarkProps) => (
     aria-label="StasMobStudios (SMS) — home"
     className={cn("group flex items-center gap-2.5", className)}
   >
-    <span
+    <img
+      src="/stasmob-icon.svg"
+      alt=""
       aria-hidden="true"
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-accent/45 bg-accent/10 font-mono text-[8px] font-medium uppercase leading-none tracking-[0.04em] text-accent transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground"
-    >
-      SMS
-    </span>
+      width={28}
+      height={28}
+      className="h-7 w-7 shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
+    />
     <span className="flex items-baseline gap-2.5">
       <span className="font-display text-[22px] leading-none tracking-[-0.01em] text-foreground">
         StasMob
