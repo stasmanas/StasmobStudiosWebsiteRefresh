@@ -1,6 +1,8 @@
 import Contact from "./pages/Contact";
+import Culture from "./pages/Culture";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Policy from "./pages/Policy";
 import ProjectDetail from "./pages/ProjectDetail";
 import Studio from "./pages/Studio";
 import Work from "./pages/Work";
@@ -25,6 +27,16 @@ export const routers = [
     path: "/studio",
     name: "studio",
     element: <Studio />,
+  },
+  {
+    path: "/culture",
+    name: "culture",
+    element: <Culture />,
+  },
+  {
+    path: "/culture/policy",
+    name: "policy",
+    element: <Policy />,
   },
   {
     path: "/contact",
