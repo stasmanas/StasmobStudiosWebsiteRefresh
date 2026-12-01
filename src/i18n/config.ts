@@ -62,9 +62,14 @@ const syncDocumentLanguage = (lng: string) => {
   document.documentElement.dir = getLanguageDirection(code);
 };
 
-i18n.on("initialized", () =>
-  syncDocumentLanguage(i18n.resolvedLanguage ?? i18n.language),
-);
+const applyDocumentLanguage = () =>
+  syncDocumentLanguage(i18n.resolvedLanguage ?? i18n.language);
+
+i18n.on("initialized", applyDocumentLanguage);
 i18n.on("languageChanged", syncDocumentLanguage);
+
+// The init promise can resolve before these listeners are attached, which would
+// leave <html lang> at the value baked into index.html.
+if (i18n.isInitialized) applyDocumentLanguage();
 
 export default i18n;
