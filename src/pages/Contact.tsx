@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
 import { Reveal } from "@/components/site/reveal";
 import { studio } from "@/data/studio";
+import { openCalendlyPopup } from "@/lib/calendly";
 
 type TopicKey = "app" | "web" | "museum" | "other";
 
@@ -113,6 +114,24 @@ const Contact = () => {
                 {t("contact.languagesLabel")}
               </p>
               <p className="mt-2 text-sm text-foreground">{t("contact.languagesValue")}</p>
+            </div>
+
+            <div className="border-t border-border pt-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                {t("contact.schedule.label")}
+              </p>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                {t("contact.schedule.desc")}
+              </p>
+              <button
+                type="button"
+                onClick={openCalendlyPopup}
+                className="group mt-4 inline-flex items-center gap-2 rounded-sm border border-accent/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                <CalendarClock className="h-3.5 w-3.5" />
+                {t("contact.schedule.cta")}
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
             </div>
           </Reveal>
 
