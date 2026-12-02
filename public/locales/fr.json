@@ -12,6 +12,7 @@
   "brand.tagline": "Nous sommes un studio innovant de développement d'applications mobiles et de sites web.",
   "brand.claim": "Tout commence par le respect de votre propre métier.",
   "footer.blurb": "{{tagline}} À Vilnius depuis {{year}}.",
+  "footer.follow": "Suivre",
   "footer.navigate": "Navigation",
   "footer.studioLabel": "Studio",
   "footer.copyright": "© {{year}} {{name}}",

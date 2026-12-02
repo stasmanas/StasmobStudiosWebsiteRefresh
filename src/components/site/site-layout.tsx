@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Facebook, Linkedin, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackPageView } from "@/lib/gtag";
 import { studio } from "@/data/studio";
@@ -159,6 +159,27 @@ const Footer = () => {
               {studio.contacts.email}
               <ArrowUpRight className="h-4 w-4" />
             </a>
+
+            <div className="mt-7">
+              <p className="eyebrow">{t("footer.follow")}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {studio.social.map((item) => {
+                  const Icon = item.network === "linkedin" ? Linkedin : Facebook;
+                  return (
+                    <a
+                      key={item.key}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <Icon className="h-3 w-3" />
+                      {item.label}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div>
