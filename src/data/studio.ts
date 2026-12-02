@@ -7,6 +7,26 @@ export const studio = {
     phoneHref: "+37068229864",
     address: ["Džiūkų g. 22 – 26", "Vilnius, Lithuania"],
   },
+  social: [
+    {
+      key: "linkedin-studio",
+      network: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/5385647",
+    },
+    {
+      key: "linkedin-founder",
+      network: "linkedin",
+      label: "LinkedIn — Stanislovas",
+      href: "https://www.linkedin.com/in/stanislovasmickus/",
+    },
+    {
+      key: "facebook-founder",
+      network: "facebook",
+      label: "Facebook — Stanislovas",
+      href: "https://www.facebook.com/stanislovas.mickus",
+    },
+  ],
 };
 
 export interface TeamMember {

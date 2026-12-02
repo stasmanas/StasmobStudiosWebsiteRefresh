@@ -12,6 +12,7 @@
   "brand.tagline": "Мы — инновационная студия разработки мобильных приложений и веб-сайтов.",
   "brand.claim": "Всё начинается с уважения к своему делу.",
   "footer.blurb": "{{tagline}} Работаем в Вильнюсе с {{year}} года.",
+  "footer.follow": "Следите",
   "footer.navigate": "Навигация",
   "footer.studioLabel": "Студия",
   "footer.copyright": "© {{year}} {{name}}",
