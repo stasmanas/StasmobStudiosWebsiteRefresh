@@ -160,16 +160,17 @@
   }
 
 
+  /* Cycle lengths divide 15s, so the drift can stop on a boundary without a jump. */
   .viewer-drift-a {
-    animation: viewer-drift-a 9s ease-in-out infinite;
+    animation: viewer-drift-a 15s ease-in-out infinite;
   }
 
   .viewer-drift-b {
-    animation: viewer-drift-b 13s ease-in-out infinite;
+    animation: viewer-drift-b 7.5s ease-in-out infinite;
   }
 
   .viewer-drift-c {
-    animation: viewer-drift-c 17s ease-in-out infinite;
+    animation: viewer-drift-c 5s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -198,33 +199,33 @@
 @keyframes viewer-drift-a {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 
   50% {
-    transform: translate3d(4vmin, -3vmin, 0) scale(1.08);
+    transform: translate3d(4vmin, -3vmin, 0) scale(1.07) rotate(2deg);
   }
 }
 
 @keyframes viewer-drift-b {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 
   50% {
-    transform: translate3d(-5vmin, 4vmin, 0) scale(1.14);
+    transform: translate3d(-5vmin, 4vmin, 0) scale(1.11) rotate(-2.5deg);
   }
 }
 
 @keyframes viewer-drift-c {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 
   50% {
-    transform: translate3d(3vmin, 2.5vmin, 0) scale(0.9);
+    transform: translate3d(3vmin, 2.5vmin, 0) scale(0.92) rotate(3deg);
   }
 }
 

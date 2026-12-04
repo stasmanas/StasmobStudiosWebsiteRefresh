@@ -52,6 +52,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
 
   const [view, setView] = useState<ZoomState>(IDENTITY);
   const [loaded, setLoaded] = useState(false);
+  const [drift, setDrift] = useState(false);
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -102,6 +103,17 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
     pinchRef.current = null;
     dragRef.current = null;
   }, [index]);
+
+  // A slow drift of the watermark layers on open, settling after fifteen seconds.
+  useEffect(() => {
+    if (!open) {
+      setDrift(false);
+      return;
+    }
+    setDrift(true);
+    const timer = window.setTimeout(() => setDrift(false), 15000);
+    return () => window.clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -260,7 +272,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
             style={imprintMask}
             className={cn(
               "h-full w-full opacity-[0.12] blur-[3px] transition-transform duration-[900ms]",
-              !loaded && "viewer-drift-a",
+              drift && "viewer-drift-a",
             )}
           />
         </div>
@@ -274,7 +286,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
             style={imprintMask}
             className={cn(
               "h-full w-full opacity-[0.10] blur-[12px] transition-transform duration-[900ms]",
-              !loaded && "viewer-drift-b",
+              drift && "viewer-drift-b",
             )}
           />
         </div>
@@ -288,7 +300,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
             style={imprintMask}
             className={cn(
               "h-full w-full opacity-[0.10] transition-transform duration-[900ms]",
-              !loaded && "viewer-drift-c",
+              drift && "viewer-drift-c",
             )}
           />
         </div>
