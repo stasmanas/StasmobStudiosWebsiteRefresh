@@ -173,6 +173,17 @@
     animation: viewer-drift-c 5s ease-in-out infinite;
   }
 
+  /* Backdrop reveal: the whole viewer fades in over the page. */
+  .viewer-backdrop-in {
+    animation: viewer-backdrop-in 420ms ease-out both;
+  }
+
+  /* Older Safari needs the prefixed property; without blur the tint still reads. */
+  .viewer-backdrop {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
   /* One-second ease-out reveal once the screenshot has decoded. */
   .viewer-image-in {
     animation: viewer-image-in 1000ms cubic-bezier(0.33, 1, 0.68, 1) both;
@@ -200,9 +211,24 @@
       opacity: 1;
     }
 
+    .viewer-backdrop-in {
+      animation: none;
+      opacity: 1;
+    }
+
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@keyframes viewer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
