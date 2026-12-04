@@ -159,6 +159,19 @@
     animation: marquee 38s linear infinite;
   }
 
+
+  .viewer-drift-a {
+    animation: viewer-drift-a 9s ease-in-out infinite;
+  }
+
+  .viewer-drift-b {
+    animation: viewer-drift-b 13s ease-in-out infinite;
+  }
+
+  .viewer-drift-c {
+    animation: viewer-drift-c 17s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .reveal {
       opacity: 1;
@@ -170,9 +183,48 @@
       animation: none;
     }
 
+    .viewer-drift-a,
+    .viewer-drift-b,
+    .viewer-drift-c {
+      animation: none;
+    }
+
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@keyframes viewer-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(4vmin, -3vmin, 0) scale(1.08);
+  }
+}
+
+@keyframes viewer-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-5vmin, 4vmin, 0) scale(1.14);
+  }
+}
+
+@keyframes viewer-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(3vmin, 2.5vmin, 0) scale(0.9);
   }
 }
 
