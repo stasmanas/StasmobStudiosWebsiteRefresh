@@ -47,10 +47,15 @@ const ProjectDetail = () => {
   const gallery = project.gallery.filter((image) => image !== project.cover);
   const stacked = project.galleryLayout === "stack";
   const hasGallery = gallery.length > 1;
-  const viewerImages = [
-    { src: project.cover, alt: project.title },
-    ...gallery.map((src, index) => ({ src, alt: `${project.title} — ${index + 1}` })),
-  ];
+  // Projects documented with a single screenshot show that one photo in the
+  // viewer instead of the cover repeated as a second, near-identical step.
+  const viewerImages =
+    gallery.length === 1
+      ? [{ src: gallery[0], alt: `${project.title} — 1` }]
+      : [
+          { src: project.cover, alt: project.title },
+          ...gallery.map((src, index) => ({ src, alt: `${project.title} — ${index + 1}` })),
+        ];
   const currentIndex = projects.findIndex((item) => item.slug === project.slug);
   const next = projects[(currentIndex + 1) % projects.length];
   const nextText = texts[next.slug];
