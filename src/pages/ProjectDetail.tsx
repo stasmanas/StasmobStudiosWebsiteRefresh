@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
+import { ImageViewer, ScreenshotButton } from "@/components/site/image-viewer";
 import { Reveal } from "@/components/site/reveal";
 import { getProject, projects } from "@/data/projects";
 import { studio } from "@/data/studio";
@@ -11,6 +13,11 @@ const ProjectDetail = () => {
   const { t } = useTranslation();
   const { slug } = useParams();
   const project = getProject(slug);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setViewerIndex(null);
+  }, [slug]);
   const texts = useProjectTexts();
   const categoryNames = useCategoryNames();
 
@@ -40,6 +47,10 @@ const ProjectDetail = () => {
   const gallery = project.gallery.filter((image) => image !== project.cover);
   const stacked = project.galleryLayout === "stack";
   const hasGallery = gallery.length > 1;
+  const viewerImages = [
+    { src: project.cover, alt: project.title },
+    ...gallery.map((src, index) => ({ src, alt: `${project.title} — ${index + 1}` })),
+  ];
   const currentIndex = projects.findIndex((item) => item.slug === project.slug);
   const next = projects[(currentIndex + 1) % projects.length];
   const nextText = texts[next.slug];
@@ -80,11 +91,12 @@ const ProjectDetail = () => {
             </p>
           </div>
           <div className="overflow-hidden rounded-sm border border-border bg-surface">
-            <img
+            <ScreenshotButton
               src={project.cover}
               alt={project.title}
-              crossOrigin="anonymous"
-              className="aspect-[4/3] w-full object-cover"
+              loading="eager"
+              imageClassName="aspect-[4/3] object-cover"
+              onOpen={() => setViewerIndex(0)}
             />
           </div>
         </Reveal>
@@ -142,12 +154,10 @@ const ProjectDetail = () => {
               {gallery.map((image, index) => (
                 <Reveal key={image} delay={index * 40}>
                   <figure className="overflow-hidden rounded-sm border border-border bg-surface">
-                    <img
+                    <ScreenshotButton
                       src={image}
                       alt={`${project.title} — ${index + 1}`}
-                      loading="lazy"
-                      crossOrigin="anonymous"
-                      className="w-full"
+                      onOpen={() => setViewerIndex(index + 1)}
                     />
                   </figure>
                 </Reveal>
@@ -158,12 +168,10 @@ const ProjectDetail = () => {
               {gallery.map((image, index) => (
                 <Reveal key={image} delay={index * 50} className="mb-5 break-inside-avoid">
                   <figure className="overflow-hidden rounded-sm border border-border bg-surface">
-                    <img
+                    <ScreenshotButton
                       src={image}
                       alt={`${project.title} — ${index + 1}`}
-                      loading="lazy"
-                      crossOrigin="anonymous"
-                      className="w-full"
+                      onOpen={() => setViewerIndex(index + 1)}
                     />
                   </figure>
                 </Reveal>
@@ -210,6 +218,13 @@ const ProjectDetail = () => {
           </div>
         </Reveal>
       </section>
+
+      <ImageViewer
+        images={viewerImages}
+        index={viewerIndex}
+        onClose={() => setViewerIndex(null)}
+        onIndexChange={setViewerIndex}
+      />
     </SiteLayout>
   );
 };
