@@ -143,13 +143,16 @@ export const SnowCanvas = ({ className, density = 22000 }: SnowCanvasProps) => {
     resize();
     start();
 
-    const observer = new ResizeObserver(() => resize());
-    observer.observe(canvas);
+    const supportsObserver = typeof ResizeObserver !== "undefined";
+    const observer = supportsObserver ? new ResizeObserver(() => resize()) : null;
+    observer?.observe(canvas);
+    if (!observer) window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       stop();
-      observer.disconnect();
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [active, density]);

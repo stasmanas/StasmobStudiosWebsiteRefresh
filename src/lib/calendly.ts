@@ -26,7 +26,11 @@ const keepScrollPosition = () => {
     observer.disconnect();
     window.clearTimeout(safety);
     if (Math.abs(window.scrollY - scrollY) > 1) {
-      window.scrollTo({ top: scrollY, behavior: "instant" as ScrollBehavior });
+      try {
+        window.scrollTo({ top: scrollY, behavior: "instant" as ScrollBehavior });
+      } catch {
+        window.scrollTo(0, scrollY);
+      }
     }
   };
 

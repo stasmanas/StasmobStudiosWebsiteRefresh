@@ -203,7 +203,11 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
         originX: viewRef.current.x,
         originY: viewRef.current.y,
       };
-      event.currentTarget.setPointerCapture(event.pointerId);
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Older engines can throw when the pointer is already released.
+      }
     }
   };
 
@@ -253,7 +257,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
       role="dialog"
       aria-modal="true"
       aria-label={t("viewer.label")}
-      className="fixed inset-0 z-[100] flex flex-col bg-[#0d0b09]/75 backdrop-blur-lg"
+      className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[100] flex flex-col bg-[#0d0b09]/75"
     >
       <div
         aria-hidden="true"
@@ -372,9 +376,10 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
           style={{
             transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})`,
             transition: dragRef.current || pinchRef.current ? "none" : "transform 160ms ease-out",
+            maxHeight: "calc(100dvh - 150px)",
           }}
           className={cn(
-            "h-auto w-auto max-h-[calc(100dvh-150px)] max-w-full touch-none select-none rounded-[3px] bg-white object-contain shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20",
+            "h-auto w-auto max-h-[calc(100vh-150px)] max-w-full touch-none select-none rounded-[3px] bg-white object-contain shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20",
             loaded ? "viewer-image-in opacity-100" : "opacity-0",
             zoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in",
           )}
