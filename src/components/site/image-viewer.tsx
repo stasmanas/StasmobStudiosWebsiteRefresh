@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SnowCanvas } from "./advent-snow";
+import { inAdventSeason } from "@/lib/season";
 
 export interface ViewerImage {
   src: string;
@@ -305,6 +307,12 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
           />
         </div>
       </div>
+
+      {inAdventSeason() && (
+        <div className="pointer-events-none absolute inset-0 z-[5]">
+          <SnowCanvas density={26000} />
+        </div>
+      )}
 
       <div className="relative z-10 flex items-center justify-between gap-4 px-5 py-4 text-white sm:px-8">
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">

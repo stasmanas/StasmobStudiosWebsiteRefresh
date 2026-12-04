@@ -1,21 +1,15 @@
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+import { inAdventSeason } from "@/lib/season";
 
 /**
- * Advent snow: a quiet, drifting snowfall for the Christmas period.
- * Draws on a single fixed canvas above the page but below the header, so it
- * never intercepts clicks. Disabled automatically outside Advent and for
- * visitors who prefer reduced motion.
+ * Winter snow: a quiet, drifting snowfall for the Christmas period.
+ * Used as a site-wide fixed layer and inside the fullscreen image viewer.
+ * Disabled automatically outside Advent and for visitors who prefer reduced motion.
  */
-const ADVENT_FROM_MONTH = 11; // December
-const ADVENT_TO_MONTH = 0; // January
-const ADVENT_LAST_DAY_IN_JANUARY = 6;
-
-const inAdventSeason = (date = new Date()) => {
-  const month = date.getMonth();
-  if (month === ADVENT_FROM_MONTH) return true;
-  if (month === ADVENT_TO_MONTH) return date.getDate() <= ADVENT_LAST_DAY_IN_JANUARY;
-  return false;
-};
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface Flake {
   x: number;
@@ -42,15 +36,21 @@ const makeFlake = (width: number, height: number, deep: boolean): Flake => {
   };
 };
 
-export const AdventSnow = () => {
+interface SnowCanvasProps {
+  className?: string;
+  /** Larger values mean fewer flakes; ~22000 for the page, ~26000 for the viewer. */
+  density?: number;
+}
+
+/** Canvas that fills its parent and drifts soft snow across it. */
+export const SnowCanvas = ({ className, density = 22000 }: SnowCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const active = inAdventSeason();
 
   useEffect(() => {
     if (!active) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || prefersReducedMotion()) return;
 
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -83,19 +83,18 @@ export const AdventSnow = () => {
     spriteContext.fillRect(0, 0, spriteSize, spriteSize);
 
     const resize = () => {
+      const rect = canvas.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
       canvas.width = Math.floor(width * ratio);
       canvas.height = Math.floor(height * ratio);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const density = Math.min(110, Math.round((width * height) / 22000));
+      const count = Math.min(140, Math.round((width * height) / density));
       flakes = [
-        ...Array.from({ length: Math.round(density * 0.55) }, () => makeFlake(width, height, true)),
-        ...Array.from({ length: Math.round(density * 0.45) }, () => makeFlake(width, height, false)),
+        ...Array.from({ length: Math.round(count * 0.55) }, () => makeFlake(width, height, true)),
+        ...Array.from({ length: Math.round(count * 0.45) }, () => makeFlake(width, height, false)),
       ];
     };
 
@@ -108,8 +107,7 @@ export const AdventSnow = () => {
         flake.y += flake.speed * delta;
         flake.phase += delta * 0.6;
         flake.twinkle += delta * 1.1;
-        const sway = Math.sin(flake.phase) * flake.drift * delta;
-        flake.x += sway;
+        flake.x += Math.sin(flake.phase) * flake.drift * delta;
 
         if (flake.y - flake.radius > height) {
           flake.y = -flake.radius * 4;
@@ -137,7 +135,6 @@ export const AdventSnow = () => {
       cancelAnimationFrame(raf);
       raf = 0;
     };
-
     const onVisibility = () => {
       if (document.hidden) stop();
       else start();
@@ -145,23 +142,27 @@ export const AdventSnow = () => {
 
     resize();
     start();
-    window.addEventListener("resize", resize);
+
+    const observer = new ResizeObserver(() => resize());
+    observer.observe(canvas);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       stop();
-      window.removeEventListener("resize", resize);
+      observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [active]);
+  }, [active, density]);
 
-  if (!active) return null;
+  if (!active || prefersReducedMotion()) return null;
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40"
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className={cn("h-full w-full", className)} />;
 };
+
+/** Site-wide Advent snow, fixed above the page but below the header. */
+export const AdventSnow = () =>
+  inAdventSeason() ? (
+    <div className="pointer-events-none fixed inset-0 z-40">
+      <SnowCanvas />
+    </div>
+  ) : null;
