@@ -7,6 +7,7 @@ import { trackPageView } from "@/lib/gtag";
 import { studio } from "@/data/studio";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Wordmark } from "./wordmark";
+import { AdventSnow } from "./advent-snow";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -248,6 +249,7 @@ export const SiteLayout = ({ children }: SiteLayoutProps) => {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <AdventSnow />
     </div>
   );
 };
