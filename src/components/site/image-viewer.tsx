@@ -366,8 +366,8 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
             transition: dragRef.current || pinchRef.current ? "none" : "transform 160ms ease-out",
           }}
           className={cn(
-            "h-auto w-auto max-h-[calc(100dvh-150px)] max-w-full touch-none select-none rounded-[3px] bg-white object-contain shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20 transition-opacity duration-300",
-            loaded ? "opacity-100" : "opacity-0",
+            "h-auto w-auto max-h-[calc(100dvh-150px)] max-w-full touch-none select-none rounded-[3px] bg-white object-contain shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20",
+            loaded ? "viewer-image-in opacity-100" : "opacity-0",
             zoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in",
           )}
         />
