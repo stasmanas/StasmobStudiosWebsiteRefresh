@@ -242,7 +242,11 @@ export const SiteLayout = ({ children }: SiteLayoutProps) => {
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    try {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } catch {
+      window.scrollTo(0, 0);
+    }
     trackPageView(pathname, i18n.resolvedLanguage ?? i18n.language);
   }, [pathname, i18n.resolvedLanguage, i18n.language]);
 

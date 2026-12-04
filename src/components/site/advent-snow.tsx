@@ -7,9 +7,14 @@ import { inAdventSeason } from "@/lib/season";
  * Used as a site-wide fixed layer and inside the fullscreen image viewer.
  * Disabled automatically outside Advent and for visitors who prefer reduced motion.
  */
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prefersReducedMotion = () => {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+};
 
 interface Flake {
   x: number;

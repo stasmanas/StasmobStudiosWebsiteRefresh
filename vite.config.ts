@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => {
     base: '/',
     build: {
       outDir: 'dist',
+      // Older Safari / embedded browsers cannot parse newer syntax.
+      target: 'es2017',
     }
   };
 });
