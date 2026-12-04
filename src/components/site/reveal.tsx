@@ -16,19 +16,32 @@ export const Reveal = ({ children, className, delay = 0 }: RevealProps) => {
     const element = ref.current;
     if (!element) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
-    );
+    // Older engines (and some in-app browsers) have no IntersectionObserver.
+    // Content is never hidden because of it: reveal once, immediately.
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
 
-    observer.observe(element);
+    let observer: IntersectionObserver;
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisible(true);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+      );
+      observer.observe(element);
+    } catch {
+      setVisible(true);
+      return;
+    }
+
     return () => observer.disconnect();
   }, []);
 
