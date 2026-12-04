@@ -259,6 +259,11 @@
   }
 }
 
+html {
+  /* Keep the layout still when an overlay (Calendly, viewer) hides the scrollbar. */
+  scrollbar-gutter: stable;
+}
+
 html,
 body,
 #root {
