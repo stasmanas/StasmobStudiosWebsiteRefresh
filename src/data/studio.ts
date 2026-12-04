@@ -21,6 +21,12 @@ export const studio = {
       href: "https://www.linkedin.com/in/stanislovasmickus/",
     },
     {
+      key: "facebook-studio",
+      network: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/stasmobstudios",
+    },
+    {
       key: "facebook-founder",
       network: "facebook",
       label: "Facebook — Stanislovas",

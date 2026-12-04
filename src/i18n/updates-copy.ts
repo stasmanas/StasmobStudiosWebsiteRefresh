@@ -1,0 +1,28 @@
+import { useTranslation } from "react-i18next";
+
+/** Studio update copy with literal keys so the i18n check can verify usage. */
+export const useStudioUpdates = () => {
+  const { t } = useTranslation();
+  return [
+    {
+      key: "newMark",
+      title: t("updates.newMark.title"),
+      text: t("updates.newMark.text"),
+    },
+    {
+      key: "culturePolicy",
+      title: t("updates.culturePolicy.title"),
+      text: t("updates.culturePolicy.text"),
+    },
+    {
+      key: "releaseTwo",
+      title: t("updates.releaseTwo.title"),
+      text: t("updates.releaseTwo.text"),
+    },
+    {
+      key: "advent",
+      title: t("updates.advent.title"),
+      text: t("updates.advent.text"),
+    },
+  ];
+};

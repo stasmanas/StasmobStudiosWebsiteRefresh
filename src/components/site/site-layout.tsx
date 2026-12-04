@@ -17,6 +17,7 @@ const Header = () => {
 
   const navItems = [
     { to: "/work", label: t("nav.work") },
+    { to: "/blog", label: t("nav.blog") },
     { to: "/culture", label: t("nav.culture") },
     { to: "/studio", label: t("nav.studio") },
     { to: "/contact", label: t("nav.contact") },
@@ -138,6 +139,7 @@ const Footer = () => {
   const navItems = [
     { to: "/", label: t("nav.home") },
     { to: "/work", label: t("nav.work") },
+    { to: "/blog", label: t("nav.blog") },
     { to: "/culture", label: t("nav.culture") },
     { to: "/studio", label: t("nav.studio") },
     { to: "/contact", label: t("nav.contact") },

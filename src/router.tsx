@@ -1,3 +1,4 @@
+import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Culture from "./pages/Culture";
 import Index from "./pages/Index";
@@ -27,6 +28,11 @@ export const routers = [
     path: "/studio",
     name: "studio",
     element: <Studio />,
+  },
+  {
+    path: "/blog",
+    name: "blog",
+    element: <Blog />,
   },
   {
     path: "/culture",
