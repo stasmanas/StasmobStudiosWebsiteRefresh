@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, X } from "lucide-react";
+import { ViewerAmbient } from "./viewer-ambient";
+import { cn } from "@/lib/utils";
 
 interface LiveFrameProps {
   open: boolean;
@@ -15,6 +17,19 @@ export const LiveFrame = ({ open, src, title, onClose }: LiveFrameProps) => {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+  const [ready, setReady] = useState(false);
+
+  // Reveal the frame once the page has loaded; fall back after a moment so a
+  // stalled file never leaves the area permanently black.
+  useEffect(() => {
+    if (!open) {
+      setReady(false);
+      return;
+    }
+    setReady(false);
+    const timer = window.setTimeout(() => setReady(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [open, src]);
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +60,9 @@ export const LiveFrame = ({ open, src, title, onClose }: LiveFrameProps) => {
       aria-label={title}
       className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[110] flex flex-col bg-[#0d0b09]/80"
     >
-      <div className="flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
+      <ViewerAmbient />
+
+      <div className="relative z-10 flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
         <div className="flex items-center gap-2">
           <a
@@ -69,12 +86,21 @@ export const LiveFrame = ({ open, src, title, onClose }: LiveFrameProps) => {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:pb-6">
-        <div className="h-full w-full max-w-[1500px] overflow-hidden rounded-sm bg-white shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+      <div className="relative z-10 flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:pb-6">
+        <div
+          className={cn(
+            "h-full w-full max-w-[1500px] overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+            ready ? "bg-white" : "bg-black/[0.43]",
+          )}
+        >
           <iframe
             src={src}
             title={title}
-            className="h-full w-full border-0"
+            onLoad={() => setReady(true)}
+            className={cn(
+              "h-full w-full border-0 transition-opacity duration-700 ease-out",
+              ready ? "opacity-100" : "opacity-0",
+            )}
             allow="autoplay; fullscreen"
           />
         </div>
