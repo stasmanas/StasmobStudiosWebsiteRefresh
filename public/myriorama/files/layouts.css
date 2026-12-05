@@ -1,0 +1,242 @@
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+	}
+body {
+	line-height: 1;
+	cursor: move;
+	background-color: #000;
+	font: 14px/21px "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #444;
+	-webkit-font-smoothing: antialiased; /* Fix for webkit rendering */
+	-webkit-text-size-adjust: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+html {
+	width: 100%;
+	height: 100%;
+}
+.container {
+  width: 100%;
+  height: 100%;
+	overflow: hidden;
+}
+img, object, embed, video {
+    height: auto;
+		max-width: 100%;
+}
+.draggable {
+		cursor: move;
+		position:absolute;
+		-webkit-transition: transform 10s linear; /* Safari */
+		transition: transform 5s linear;
+		float:left;
+}
+
+.about {
+	width:50%;
+  left:-2%;
+	top:40%;
+	background:transparent;
+}
+.title {
+	width:62%;
+	top:33%;
+  right:19%;
+	background:transparent;
+}
+.river {
+	width:100%;
+	top:50%;
+	left:60%;
+	background:transparent;
+}
+.my1 {
+  width:42%;
+	top:15%;
+	left:46.5%;
+	background:transparent;
+}
+.my2 {
+  width:44.5%;
+	top:68%;
+	left:12%;
+	background:transparent;
+}
+.my3 {
+	width:71%;
+	top:50%;
+	left:27%;
+	background:transparent;
+}
+.my4 {
+  width:64%;
+	top:38%;
+	left:-20%;
+	background:transparent;
+}
+.my5 {
+  width:36.7%;
+	top:13%;
+	left:13%;
+	background:transparent;
+}
+.my6 {
+  width:43%;
+	top:46%;
+	right:-1%;
+	background:transparent;
+}
+.my7 {
+	width:100%;
+	top:-20%;
+  left:-8.5%;
+	background:transparent;
+}
+.my8 {
+	width:40%;
+	bottom:30%;
+	left:7.5%;
+	background:transparent;
+}
+.my9 {
+	width:70%;
+	top:10%;
+	left:30%;
+	background:transparent;
+}
+.my10 {
+	width:80%;
+	top:10%;
+	left:45%;
+	background:transparent;
+}
+.my11 {
+  width:50%;
+  left:15%;
+	top:70%;
+	background:transparent;
+}
+.my12 {
+	width:70%;
+	top:6%;
+	left:40%;
+	background:transparent;
+}
+.my13 {
+  display: absolute;
+	width:100%;
+	top:65%;
+	left:28%;
+	background:transparent;
+}
+.my14 {
+	width:114%;
+	top:-1%;
+	left:-9%;
+	background:transparent;
+}
+.my15 {
+	width:28%;
+	top:-13%;
+	right:16%;
+	background:transparent;
+}
+.my16 {
+	width:70%;
+	top:30%;
+	left:20%;
+	background:transparent;
+}
+
+.audio {
+  position: absolute;
+	top:0%;
+	left:0%;
+}
+
+.muted {
+	position:absolute;
+  width: 5%;
+  height: 6%;
+  top: 2%;
+  right: 1%;
+	float: right;
+  /*font-family: MyWebFont;*/
+	font: 14px/21px "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: white;
+  z-index: 2000;
+	cursor: pointer;
+	pointer-events: auto;
+}
+.right-top-shadow {
+	pointer-events: none;
+	position: absolute;
+  top: 0;
+  right: 0;
+  height: 300px;
+  width: 300px;
+  background-color: transparent;
+  background-image:
+    radial-gradient(
+      circle at top right,
+      black,
+      transparent 70%
+    );
+	z-index: 1991;
+}
+.left-bottom-shadow {
+	pointer-events: none;
+	position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 300px;
+  width: 300px;
+  background-color: transparent;
+  background-image:
+    radial-gradient(
+      circle at bottom left,
+      black,
+      transparent 70%
+    );
+	z-index: 1992;
+}
+.overlay {
+	top: 0;
+	left: 0;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.overlay-container {
+	width: 100%;
+  height: 100%;
+  position: absolute;
+	pointer-events: none;
+}
+@media only screen and (max-width: 768px) {
+	.muted {
+		right: 5%;
+	}
+}
+@media only screen and (max-width: 550px) {
+	.muted {
+		right: 7%;
+	}
+}
+@media only screen and (max-width: 450px) {
+	.muted {
+		right: 10%;
+	}
+}
+@media only screen and (max-width: 400px) {
+	.muted {
+		right: 15%;
+	}
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+	<meta charset="utf-8">
+	<title>MYRIORAMA</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="MYRIORAMA sonic journey. Authors: Vladas Dieninis and Gintautas Rožė.">
+	<link rel="shortcut icon" href="./files/Myriorama_graphic10.png">
+	<link rel="stylesheet" href="./files/jquery.ui.all.css">
+	<link rel="stylesheet" href="./files/layouts.css">
+</head>
+
+	<div class="audio">
+		<audio id="audio" autoplay="" loop="" oncanplay="if (this.paused) $('#sound-mute').text('UNMUTE')">
+			<source src="https://www.myriorama.lt/files/salome_lamas_audiomasteringlt.ogg" type="audio/ogg">
+			<source src="https://www.myriorama.lt/files/salome_lamas_audiomasteringlt.mp3" type="audio/mpeg">
+		</audio>
+	</div>
+
+	<div class="container">
+
+		<div class="draggable oz about ui-draggable ui-draggable-handle" style="transform: translate3d(13.6787px, 0px, 0px);">
+			<img src="./files/Myriorama_web_about.png" alt="About">
+		</div>
+
+		<div class="draggable oz my16 ui-draggable ui-draggable-handle" style="transform: translate3d(24.6217px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic16.png">
+		</div>
+
+		<div class="draggable oz my15 ui-draggable ui-draggable-handle" style="transform: translate3d(59.0698px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic15.png">
+		</div>
+
+		<div class="draggable oz river ui-draggable ui-draggable-handle" style="transform: translate3d(0px, 0px, 0px);">
+			<img src="./files/river01.gif">
+		</div>
+
+		<div class="draggable oz my14 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(41.0362px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic14.png">
+		</div>
+
+		<div class="draggable oz my13 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(0px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic13.png">
+		</div>
+
+		<div class="draggable oz my12 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(24.6217px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic12.png">
+		</div>
+
+		<div class="draggable oz my10 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(16.4145px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic10.png">
+		</div>
+
+		<div class="draggable oz my8 ui-draggable ui-draggable-handle" style="transform: translate3d(49.2434px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic08.png">
+		</div>
+
+		<div class="draggable oz my7 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(82.0724px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic07.png">
+		</div>
+
+		<div class="draggable oz my6 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(46.7868px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic06.png">
+		</div>
+
+		<div class="draggable oz my5 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(51.9792px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic05.png">
+		</div>
+
+		<div class="draggable oz title pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(31.2098px, 0px, 0px);">
+			<img src="./files/title.png" alt="MYRIORAMA">
+			<img src="./files/title.png" alt="MYRIORAMA">
+			<img src="./files/title.png" alt="MYRIORAMA">
+		</div>
+
+		<div class="draggable oz my4 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(29.5349px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic04.png">
+		</div>
+
+		<div class="draggable oz my3 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(23.7842px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic03.png">
+		</div>
+
+		<div class="draggable oz my2 pixelmap ui-draggable ui-draggable-handle" style="transform: translate3d(45.5585px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic02.png">
+		</div>
+
+		<div class="draggable pixelmap oz my1 ui-draggable ui-draggable-handle" style="transform: translate3d(47.6243px, 0px, 0px);">
+			<img src="./files/Myriorama_graphic01.png">
+		</div>
+
+		<!--<div class="draggable oz my9 pixelmap">
+			<img src="images/Myriorama_graphic09.png">
+		</div>
+
+		<div class="draggable oz my11 pixelmap">
+			<img src="images/Myriorama_graphic11.png">
+		</div>-->
+
+		<div class="overlay-container">
+			<div class="overlay">
+				<div class="muted">
+					<span id="sound-mute" src="images/sound_on.png">MUTE</span>
+				</div>
+			</div>
+		</div>
+</div><!-- container -->
+
+
+<div class="left-bottom-shadow">
+</div>
+
+<div class="right-top-shadow">
+</div>
+
+
+<script src="./files/jquery-1.12.4.min.js"></script>
+<script src="./files/jquery-ui.min.js"></script>
+<script src="./files/jquery.ui.touch-punch.min.js"></script>
+<script src="./files/audio_visual_controls.js"></script>
+<script>
+$(document).ready(function(){
+	$(".draggable" ).draggable({ containment: false, cursor: "crosshair",  stack: ".oz" });
+});
+</script>
+
+
+
+
+
+
+</body>
+</html>
