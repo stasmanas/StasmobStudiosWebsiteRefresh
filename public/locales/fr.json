@@ -65,6 +65,7 @@
   "viewer.label": "Captures du projet",
   "viewer.close": "Fermer le plein écran",
   "viewer.openLive": "Ouvrir dans un onglet",
+  "viewer.loading": "Chargement du site",
   "viewer.next": "Capture suivante",
   "viewer.previous": "Capture précédente",
   "viewer.zoomIn": "Zoom avant",

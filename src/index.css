@@ -173,6 +173,10 @@
     animation: viewer-drift-c 5s ease-in-out infinite;
   }
 
+  .logo-breathe {
+    animation: logo-breathe 2.4s ease-in-out infinite;
+  }
+
   /* Backdrop reveal: the whole viewer fades in over the page. */
   .viewer-backdrop-in {
     animation: viewer-backdrop-in 420ms ease-out both;
@@ -216,9 +220,26 @@
       opacity: 1;
     }
 
+    .logo-breathe {
+      animation: none;
+    }
+
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@keyframes logo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
   }
 }
 
