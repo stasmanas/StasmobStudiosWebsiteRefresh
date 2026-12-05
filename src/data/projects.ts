@@ -172,6 +172,10 @@ export const projects: Project[] = [
     client: "Tarp festival",
     category: "creative",
     featured: false,
+    link: {
+      label: "SoundCloud",
+      href: "https://www.soundcloud.com/audiovizualinespoezijosfestivalis",
+    },
     cover: "/work/audiozinas/cover.jpg",
     gallery: ["/work/audiozinas/g1.jpg"],
     galleryLayout: "stack",
