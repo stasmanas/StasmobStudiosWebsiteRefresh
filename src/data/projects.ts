@@ -16,6 +16,8 @@ export interface Project {
   gallery: string[];
   /** Desktop page screenshots are shown stacked at full width; phone shots stay in the masonry grid. */
   galleryLayout?: "stack" | "masonry";
+  /** Set to false when the cover is already shown large on the page and should not lead the viewer. */
+  coverInViewer?: boolean;
   /** Hosted copy of the project shown in a fullscreen frame instead of the screenshot viewer. */
   live?: string;
   /** Original (external) site opened from the fullscreen frame. */
@@ -192,6 +194,7 @@ export const projects: Project[] = [
     cover: "/work/muze-android/cover.jpg",
     gallery: ["/work/muze-android/g1.jpg", "/work/muze-android/g2.jpg"],
     galleryLayout: "stack",
+    coverInViewer: false,
   },
   {
     slug: "appcamp-ios",
