@@ -62,6 +62,7 @@
   "project.meta.tags": "Mots-clés",
   "project.gallery": "Extraits du projet",
   "project.openLive": "Ouvrir le projet en ligne",
+  "project.livePreview": "Aperçu en direct",
   "viewer.label": "Captures du projet",
   "viewer.close": "Fermer le plein écran",
   "viewer.openLive": "Ouvrir dans un onglet",
