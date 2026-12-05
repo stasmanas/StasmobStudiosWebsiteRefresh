@@ -18,6 +18,8 @@ export interface Project {
   galleryLayout?: "stack" | "masonry";
   /** Hosted copy of the project shown in a fullscreen frame instead of the screenshot viewer. */
   live?: string;
+  /** Original (external) site opened from the fullscreen frame. */
+  liveExternal?: string;
 }
 
 /**
@@ -94,6 +96,7 @@ export const projects: Project[] = [
     slug: "myriorama",
     title: "Myriorama",
     live: "/myriorama/index.html",
+    liveExternal: "https://myriorama.lt",
     year: "2017",
     client: "Vladas Dieninis & Gintautas Rožė",
     category: "creative",

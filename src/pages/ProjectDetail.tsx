@@ -243,6 +243,7 @@ const ProjectDetail = () => {
       <LiveFrame
         open={liveOpen}
         src={project.live ?? ""}
+        externalHref={project.liveExternal}
         title={project.title}
         onClose={() => setLiveOpen(false)}
       />
