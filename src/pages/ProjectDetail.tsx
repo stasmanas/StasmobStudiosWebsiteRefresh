@@ -98,12 +98,13 @@ const ProjectDetail = () => {
               {text.summary}
             </p>
           </div>
-          <div className="overflow-hidden rounded-sm border border-border bg-surface">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-surface">
             <ScreenshotButton
               src={project.cover}
               alt={project.title}
               loading="eager"
-              imageClassName="aspect-[4/3] object-cover"
+              className="absolute inset-0 h-full w-full"
+              imageClassName="h-full w-full object-cover object-center"
               onOpen={() => (project.live ? setLiveOpen(true) : setViewerIndex(0))}
             />
           </div>
