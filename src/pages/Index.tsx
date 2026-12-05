@@ -97,7 +97,7 @@ const Home = () => {
                 key={project.slug}
                 to={`/work/${project.slug}`}
                 className={cn(
-                  "group block overflow-hidden rounded-sm border border-border bg-surface",
+                  "group relative block aspect-[4/3] self-start overflow-hidden rounded-sm border border-border bg-surface",
                   index === 1 && "sm:mt-10",
                   index === 2 && "hidden sm:block sm:mt-20",
                 )}
@@ -106,7 +106,7 @@ const Home = () => {
                   src={project.cover}
                   alt={project.title}
                   crossOrigin="anonymous"
-                  className="aspect-[4/3] w-full object-cover opacity-85 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                  className="absolute inset-0 h-full w-full object-cover opacity-85 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
                 />
               </Link>
             ))}
