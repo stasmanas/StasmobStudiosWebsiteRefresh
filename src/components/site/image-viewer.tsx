@@ -265,7 +265,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
 
       <div
         ref={stageRef}
-        className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pb-8 sm:px-16"
+        className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pb-12 pt-1 sm:px-16"
         onClick={(event) => {
           if (event.target === event.currentTarget) onClose();
         }}
@@ -301,10 +301,9 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
           style={{
             transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})`,
             transition: dragRef.current || pinchRef.current ? "none" : "transform 160ms ease-out",
-            maxHeight: "calc(100dvh - 150px)",
           }}
           className={cn(
-            "h-auto w-auto max-h-[calc(100vh-150px)] max-w-full touch-none select-none rounded-[3px] bg-white object-contain shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20",
+            "h-auto w-auto max-h-full max-w-full touch-none select-none rounded-[3px] bg-white object-contain object-center shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/20",
             loaded ? "viewer-image-in opacity-100" : "opacity-0",
             zoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in",
           )}
