@@ -3,8 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SnowCanvas } from "./advent-snow";
-import { inAdventSeason } from "@/lib/season";
+import { ViewerAmbient } from "./viewer-ambient";
 
 export interface ViewerImage {
   src: string;
@@ -19,11 +18,6 @@ interface ImageViewerProps {
 }
 
 /** Soft edge dissolve so the watermark reads as depth rather than a sticker. */
-const imprintMask = {
-  WebkitMaskImage: "radial-gradient(closest-side, #000 32%, transparent 92%)",
-  maskImage: "radial-gradient(closest-side, #000 32%, transparent 92%)",
-} as const;
-
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 5;
 const DOUBLE_CLICK_ZOOM = 2.4;
@@ -54,7 +48,6 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
 
   const [view, setView] = useState<ZoomState>(IDENTITY);
   const [loaded, setLoaded] = useState(false);
-  const [drift, setDrift] = useState(false);
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -105,17 +98,6 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
     pinchRef.current = null;
     dragRef.current = null;
   }, [index]);
-
-  // A slow drift of the watermark layers on open, settling after fifteen seconds.
-  useEffect(() => {
-    if (!open) {
-      setDrift(false);
-      return;
-    }
-    setDrift(true);
-    const timer = window.setTimeout(() => setDrift(false), 15000);
-    return () => window.clearTimeout(timer);
-  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -259,64 +241,7 @@ export const ImageViewer = ({ images, index, onClose, onIndexChange }: ImageView
       aria-label={t("viewer.label")}
       className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[100] flex flex-col bg-[#0d0b09]/75"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 85% at 50% 8%, rgba(255,200,0,0.16) 0%, rgba(255,200,0,0.05) 42%, rgba(13,11,9,0) 74%)",
-        }}
-      />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute"
-          style={{ left: "-14vmin", bottom: "-20vmin", width: "82vmin", height: "82vmin", transform: "rotate(-12deg)" }}
-        >
-          <img
-            src="/stasmob-mark.svg"
-            alt=""
-            style={imprintMask}
-            className={cn(
-              "h-full w-full opacity-[0.12] blur-[3px] transition-transform duration-[900ms]",
-              drift && "viewer-drift-a",
-            )}
-          />
-        </div>
-        <div
-          className="absolute"
-          style={{ right: "-10vmin", top: "-14vmin", width: "56vmin", height: "56vmin", transform: "rotate(9deg)" }}
-        >
-          <img
-            src="/stasmob-mark.svg"
-            alt=""
-            style={imprintMask}
-            className={cn(
-              "h-full w-full opacity-[0.10] blur-[12px] transition-transform duration-[900ms]",
-              drift && "viewer-drift-b",
-            )}
-          />
-        </div>
-        <div
-          className="absolute"
-          style={{ right: "6%", bottom: "8%", width: "26vmin", height: "26vmin", transform: "rotate(16deg)" }}
-        >
-          <img
-            src="/stasmob-mark.svg"
-            alt=""
-            style={imprintMask}
-            className={cn(
-              "h-full w-full opacity-[0.10] transition-transform duration-[900ms]",
-              drift && "viewer-drift-c",
-            )}
-          />
-        </div>
-      </div>
-
-      {inAdventSeason() && (
-        <div className="pointer-events-none absolute inset-0 z-[5]">
-          <SnowCanvas density={26000} />
-        </div>
-      )}
+      <ViewerAmbient />
 
       <div className="relative z-10 flex items-center justify-between gap-4 px-5 py-4 text-white sm:px-8">
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
