@@ -20,18 +20,39 @@ export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrame
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
   const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-  // Reveal the frame once the page has loaded; fall back after a moment so a
-  // stalled file never leaves the area permanently black.
+  // Ease the progress bar toward 92% while the page streams in, then complete it
+  // when the iframe reports that every element has loaded.
   useEffect(() => {
     if (!open) {
       setReady(false);
+      setProgress(0);
       return;
     }
+
     setReady(false);
-    const timer = window.setTimeout(() => setReady(true), 8000);
-    return () => window.clearTimeout(timer);
+    setProgress(0);
+    const started = Date.now();
+    const tick = window.setInterval(() => {
+      const elapsed = (Date.now() - started) / 1000;
+      setProgress((value) => Math.min(92, value + Math.max(0.5, 7 - elapsed * 0.4)));
+    }, 240);
+    const fallback = window.setTimeout(() => {
+      setProgress(100);
+      setReady(true);
+    }, 12000);
+
+    return () => {
+      window.clearInterval(tick);
+      window.clearTimeout(fallback);
+    };
   }, [open, src]);
+
+  const finishLoading = () => {
+    setProgress(100);
+    setReady(true);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -91,14 +112,36 @@ export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrame
       <div className="relative z-10 flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:pb-6">
         <div
           className={cn(
-            "h-full w-full max-w-[1500px] overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+            "relative h-full w-full max-w-[1500px] overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
             ready ? "bg-white" : "bg-black/[0.43]",
           )}
         >
+          {!ready && (
+            <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-5">
+              <img
+                src="/stasmob-icon.svg"
+                alt=""
+                className="logo-breathe h-16 w-16 drop-shadow-[0_0_28px_rgba(255,200,0,0.35)] sm:h-20 sm:w-20"
+              />
+              <div className="w-48 sm:w-56">
+                <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className="h-full rounded-full bg-[#FFC800] transition-[width] duration-300 ease-out"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/55">
+                  <span>{t("viewer.loading")}</span>
+                  <span className="tabular-nums">{Math.round(progress)}%</span>
+                </div>
+              </div>
+            </div>
+          )}
+
           <iframe
             src={src}
             title={title}
-            onLoad={() => setReady(true)}
+            onLoad={finishLoading}
             className={cn(
               "h-full w-full border-0 transition-opacity duration-700 ease-out",
               ready ? "opacity-100" : "opacity-0",
