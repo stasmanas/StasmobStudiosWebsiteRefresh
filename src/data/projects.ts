@@ -167,6 +167,7 @@ export const projects: Project[] = [
   {
     slug: "audiozinas",
     title: "Audiozinas",
+    live: "/audiozinas/index.html",
     year: "2015",
     client: "Tarp festival",
     category: "creative",

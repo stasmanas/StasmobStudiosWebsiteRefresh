@@ -1,0 +1,211 @@
+1:"$Sreact.fragment"
+2:"/audiozinas/_next/static/chunks/3xzry8afy556g.js"
+3:"/audiozinas/_next/static/chunks/0ylsg_iazkkrv.js"
+4:I[78826,["$2","$3"],"default"]
+5:I[58298,["$2","$3"],"default"]
+6:I[16390,["$2","$3"],"default"]
+a:"/audiozinas/_next/static/chunks/108xtfd5u76sl.js"
+b:I[55960,["$a"],"EnterAnalytics"]
+e:I[2848,["$2","$3"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[2848,["$2","$3"],"$11"]
+14:"MetadataBoundary"
+15:I[2848,["$2","$3"],"$14"]
+17:"/audiozinas/_next/static/chunks/3zs9gs8g3x5k2.js"
+18:I[63491,["$17","$3"],"default"]
+:HL["/audiozinas/_next/static/chunks/1q_07xypr4i2_.css","style"]
+:HL["/audiozinas/_next/static/media/ibm_plex_mono_400-s.p.09u63wo58kris.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/audiozinas/_next/static/media/ibm_plex_mono_500-s.p.2v25u5rd2tsaf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/audiozinas/_next/static/media/ibm_plex_sans_400-s.p.3cc2kmekcfr-y.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/audiozinas/_next/static/media/ibm_plex_sans_500-s.p.0i-sy_jul9_ms.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/audiozinas/_next/static/media/ibm_plex_sans_600-s.p.1qhfj0jxwxgwj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+7:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Ld",[["$","script","script-0",{"src":"/audiozinas/_next/static/chunks/3g3lop4i9l60o.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/audiozinas/_next/static/chunks/0ylsg_iazkkrv.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":"(root)","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/audiozinas/_next/static/chunks/1q_07xypr4i2_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/audiozinas/_next/static/chunks/108xtfd5u76sl.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"lt","dir":"ltr","data-enter-public-root":"true","children":[["$","head",null,{"children":["$L9",null,["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtm.js?id=GTM-TKLWKMXS"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());"}}]]}],["$","body",null,{"className":"Qj4cVG_variable bCmffq_variable flex min-h-screen flex-col bg-background font-sans text-foreground antialiased","children":[["$","main",null,{"id":"main","className":"flex flex-1 flex-col","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$Lb",null,{}],null]}]]}]]}],"p":false,"v":null},"c":"$Qc"}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$5","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/audiozinas/_next/static/chunks/3xzry8afy556g.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/audiozinas/_next/static/chunks/0ylsg_iazkkrv.js","async":true,"nonce":"$undefined"}]],"template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/audiozinas/_next/static/chunks/1q_07xypr4i2_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Ki_7WQSMD_WjxzFTIdKjy"}
+7:C
+19:T1e56,(function () {
+  if (window.__enterPreviewInstrumentation__) return;
+  window.__enterPreviewInstrumentation__ = true;
+  window.__earlyErrors__ = [];
+  window.__earlyConsoleLogs__ = [];
+
+  var limitWorkerErrors = function () {
+    var workerErrors = window.__earlyErrors__.filter(function (e) { return e.type === 'worker'; });
+    if (workerErrors.length > 100) {
+      window.__earlyErrors__.splice(window.__earlyErrors__.indexOf(workerErrors[0]), 1);
+    }
+  };
+  var earlyWorkerErrorHandler = function (event) {
+    var detail = event.detail;
+    if (!detail || typeof detail.url !== 'string' || typeof detail.message !== 'string') return;
+    window.__earlyErrors__.push(Object.assign({}, detail, { type: 'worker' }));
+    limitWorkerErrors();
+  };
+  window.addEventListener('enter:worker-error', earlyWorkerErrorHandler);
+  if (window.Worker && !window.__enterWorkerErrorsInstalled__) {
+    window.Worker = new Proxy(window.Worker, {
+      construct: function (target, args, newTarget) {
+        var worker = Reflect.construct(target, args, newTarget);
+        var url = typeof args[0] === 'string' ? args[0]
+          : args[0] instanceof URL ? URL.prototype.toString.call(args[0]) : '[unknown worker URL]';
+        worker.addEventListener('error', function (event) {
+          window.dispatchEvent(new CustomEvent('enter:worker-error', { detail: {
+            url: url, message: event.message || '', timestamp: Date.now(),
+            stack: (event.error && event.error.stack) || (event.filename
+              ? 'at ' + event.filename + ':' + event.lineno + ':' + event.colno : undefined)
+          } }));
+        });
+        return worker;
+      }
+    });
+    window.__enterWorkerErrorsInstalled__ = true;
+  }
+
+  var earlyErrorHandler = function (event) {
+    var target = event.target;
+    if (target && ['SCRIPT', 'LINK', 'IMG'].indexOf(target.tagName) !== -1) {
+      var isStylesheet = target.tagName === 'LINK' &&
+        String(target.rel || '').toLowerCase().split(/\s+/).indexOf('stylesheet') !== -1;
+      window.__earlyErrors__.push({
+        type: 'resource',
+        resourceType: target.tagName === 'SCRIPT' ? 'script' : target.tagName === 'IMG' ? 'image' : isStylesheet ? 'stylesheet' : 'link',
+        url: target.currentSrc || target.src || target.href || '',
+        timestamp: Date.now()
+      });
+      return;
+    }
+    if (target !== window && !event.message && !event.error) return;
+    window.__earlyErrors__.push({
+      type: 'error', message: event.message, filename: event.filename, lineno: event.lineno, colno: event.colno,
+      error: event.error ? { name: event.error.name, message: event.error.message, stack: event.error.stack } : null,
+      timestamp: Date.now()
+    });
+  };
+  window.addEventListener('error', earlyErrorHandler, true);
+
+  var earlyRejectionHandler = function (event) {
+    var reason = event.reason;
+    window.__earlyErrors__.push({
+      type: 'unhandledrejection',
+      reason: reason instanceof Error ? { name: reason.name, message: reason.message, stack: reason.stack } : String(reason),
+      timestamp: Date.now()
+    });
+  };
+  window.addEventListener('unhandledrejection', earlyRejectionHandler, true);
+
+  var originalConsoleError = console.error;
+  var originalConsoleWarn = console.warn;
+  var serialize = function (arg) {
+    if (arg instanceof Error) return { name: arg.name, message: arg.message, stack: arg.stack };
+    try { return String(arg); } catch (e) { return '[Unstringifiable]'; }
+  };
+  console.error = function () {
+    var args = Array.prototype.slice.call(arguments);
+    originalConsoleError.apply(console, args);
+    window.__earlyConsoleLogs__.push({ type: 'error', args: args.map(serialize), timestamp: Date.now() });
+  };
+  console.warn = function () {
+    var args = Array.prototype.slice.call(arguments);
+    originalConsoleWarn.apply(console, args);
+    window.__earlyConsoleLogs__.push({ type: 'warn', args: args.map(serialize), timestamp: Date.now() });
+  };
+
+  window.__cleanupEarlyErrorHandlers__ = function () {
+    window.removeEventListener('enter:worker-error', earlyWorkerErrorHandler);
+    window.removeEventListener('error', earlyErrorHandler, true);
+    window.removeEventListener('unhandledrejection', earlyRejectionHandler, true);
+    console.error = originalConsoleError;
+    console.warn = originalConsoleWarn;
+    delete window.__cleanupEarlyErrorHandlers__;
+  };
+
+  var editorOrigins = ["https://enter.converge.ai","https://beta.enter.converge.ai","https://enter.pro","https://www.enter.pro","https://beta.enter.pro","https://converge-app.dev.knoffice.tech","https://codia-web.preview.dev.knoffice.tech"];
+  var allowedEditorOrigin = function (origin) {
+    var url;
+    try { url = new URL(String(origin)); } catch (error) { return false; }
+    var host = url.hostname.toLowerCase();
+    if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') {
+      return url.protocol === 'http:' || url.protocol === 'https:';
+    }
+    return url.protocol === 'https:' && editorOrigins.indexOf(url.origin) !== -1;
+  };
+
+  window.addEventListener('message', function (event) {
+    if (!event.data || event.data.type !== 'inject-script') return;
+    // 预览页会被任意站点嵌入，只有编辑器父窗口能注入脚本。
+    if (!window.parent || event.source !== window.parent) return;
+    if (!allowedEditorOrigin(event.origin)) return;
+    try {
+      var script = document.createElement('script');
+      script.textContent = event.data.script;
+      document.head.appendChild(script);
+    } catch (error) {
+      console.error('Failed to execute injector script:', error);
+    }
+  });
+
+  var notifyPreviewUpdate = function (trigger) {
+    var detail = { trigger: trigger };
+    window.__enterPreviewUpdate__ = detail;
+    window.dispatchEvent(new CustomEvent('enter:preview-update', { detail: detail }));
+  };
+  window.__enterNotifyPreviewUpdate__ = notifyPreviewUpdate;
+
+  var isHmrSocket = function (url) {
+    try {
+      var path = new URL(String(url), window.location.href).pathname;
+      return /\/_next\/(webpack-)?hmr$/.test(path);
+    } catch (e) { return false; }
+  };
+  var hmrSignal = function (message) {
+    var kind = message && (message.type || message.action);
+    if (kind === 'building' || kind === 'reloadPage' || kind === 'serverComponentChanges') return 'build-start';
+    if (kind === 'serverError') return 'build-error';
+    if (kind === 'built' || kind === 'sync') {
+      return message.errors && message.errors.length ? 'build-error' : 'build-end';
+    }
+    return null;
+  };
+  if (window.WebSocket && !window.__enterHmrObserverInstalled__) {
+    var NativeWebSocket = window.WebSocket;
+    var seenSync = false;
+    var lastSignal = null;
+    var lastSignalAt = 0;
+    window.WebSocket = new Proxy(NativeWebSocket, {
+      construct: function (target, args, newTarget) {
+        var socket = Reflect.construct(target, args, newTarget);
+        if (isHmrSocket(args[0])) {
+          socket.addEventListener('message', function (event) {
+            if (typeof event.data !== 'string') return;
+            var message;
+            try { message = JSON.parse(event.data); } catch (e) { return; }
+            var signal = hmrSignal(message);
+            if (!signal) return;
+            var kind = message.type || message.action;
+            if (kind === 'sync' && !seenSync) {
+              seenSync = true;
+              if (signal === 'build-end') return;
+            }
+            var now = Date.now();
+            if (signal === lastSignal && now - lastSignalAt < 100) return;
+            lastSignal = signal;
+            lastSignalAt = now;
+            notifyPreviewUpdate(signal);
+          });
+        }
+        return socket;
+      }
+    });
+    window.__enterHmrObserverInstalled__ = true;
+  }
+})();9:[["$","script",null,{"id":"enter-preview-instrumentation","dangerouslySetInnerHTML":{"__html":"$19"}}],"$L1a"]
+1a:["$","script",null,{"id":"enter-preview-routes","dangerouslySetInnerHTML":{"__html":"window.__routers__=[{\"name\":\"home\",\"path\":\"/\"}];"}}]
+1b:"/audiozinas/_next/static/chunks/3g3lop4i9l60o.js"
+1c:I[39985,["$a","$1b","$3"],"ZineExperience"]
+d:[null,["$","$L1c",null,{"works":[{"slug":"rosen-mixas","number":"01","category":"Svečio mix'as","author":"Rosen","title":"mix'as","cover":"/audiozinas/rosen.gif","coverWidth":400,"coverHeight":568,"coverAlt":"Juodai baltas koliažas: plytų krūva, juodas paukštis ir plaktukas.","gifWidth":86,"gifPaddingTop":"$undefined","gifBell":"$undefined","soundcloudTrackId":"224259749","duration":"24:42"},{"slug":"daktarai","number":"02","category":"Svečiai","author":"Žygimantas Kudirka ir Adas Gecevičius","title":"Daktarai","cover":"/audiozinas/daktarai.gif","coverWidth":400,"coverHeight":600,"coverAlt":"Juodai baltas koliažas: akis ir smeigtukas.","gifWidth":70,"gifPaddingTop":15,"gifBell":"$undefined","soundcloudTrackId":"224200790","duration":"2:31"},{"slug":"poezija","number":"03","category":"Poezija","author":"Įvairūs autoriai","title":"Poezija","cover":"/audiozinas/poezija.gif","coverWidth":500,"coverHeight":411,"coverAlt":"Juodai baltas koliažas: varpas.","gifWidth":127,"gifPaddingTop":20,"gifBell":true,"soundcloudTrackId":"224192430","duration":"20:21"},{"slug":"13-09-07-ir-15-08-25","number":"04","category":"Garsų kompozicija","author":"Autorius —","title":"13.09.07 & 15.08.25","cover":"/audiozinas/kompozicija.gif","coverWidth":400,"coverHeight":600,"coverAlt":"Juodai baltas koliažas: metalinis kibiras.","gifWidth":82,"gifPaddingTop":"$undefined","gifBell":"$undefined","soundcloudTrackId":"224199859","duration":"11:28"},{"slug":"pagoniskoji-komedija","number":"05","category":"Audiokomiksas","author":"Gerda Jord ir Gediminas Jakubka","title":"Pagoniškoji komedija","cover":"/audiozinas/komedija.gif","coverWidth":400,"coverHeight":385,"coverAlt":"Juodai baltas koliažas: šachmatų žirgas.","gifWidth":110,"gifPaddingTop":5,"gifBell":"$undefined","soundcloudTrackId":"224193697","duration":"4:31"},{"slug":"begalybe-i-viena","number":"06","category":"Audiokomiksas","author":"Dominykas Digimas ir Edmundas Seilius","title":"∞→1","cover":"/audiozinas/begalybe.gif","coverWidth":400,"coverHeight":600,"coverAlt":"Juodai baltas koliažas: dešros ir žirklės.","gifWidth":72,"gifPaddingTop":"$undefined","gifBell":"$undefined","soundcloudTrackId":"224198312","duration":"3:01"},{"slug":"protarpiais","number":"07","category":"Garso koliažas","author":"Armantas Gečiauskas","title":"Protarpiais","cover":"/audiozinas/protarpiais.gif","coverWidth":400,"coverHeight":385,"coverAlt":"Juodai baltas koliažas: ranka ir ore kybotis rutulys.","gifWidth":100,"gifPaddingTop":"$undefined","gifBell":"$undefined","soundcloudTrackId":"224195982","duration":"3:20"},{"slug":"interviu-su-alessandro-bosetti","number":"08","category":"Interviu","author":"Alessandro Bosetti","title":"Interviu","cover":"/audiozinas/bosetti.gif","coverWidth":400,"coverHeight":460,"coverAlt":"Juodai baltas koliažas: mąstytojo skulptūra ant unitazo.","gifWidth":100,"gifPaddingTop":"$undefined","gifBell":"$undefined","soundcloudTrackId":"224200364","duration":"2:54"}],"manifesto":"Audiozinas – tai zinas, pakviestas būti garsu. Prieš porą metų festivaliui „TARP“ kūrėme popierinį ziną, jubiliejiniam nusprendėme vieną mediją paversti kita, išlaikant įsivaizduojamo popierinio zino struktūrą – svečių rubrikas, interviu, poetų eiles ir komiksus.","credits":{"editors":["Aistė Jūrė","Vladas Dieninis","Aušra Kaziliūnaitė"],"design":"Tadas Karpavičius","developer":"Stanislovas Mickus","voice":"Paulius Markevičius"},"labels":{"appName":"TARP audiozinas","skip":"Pereiti prie kūrinių","works":"Kūriniai","info":"Apie audioziną","close":"Uždaryti informaciją","listen":"Klausytis","backToIllustration":"Grįžti į iliustraciją","playerError":"SoundCloud grotuvas neįsikėlė. Įrašą galite paleisti grotuve.","credits":"Kūrėjai","editors":"Audiozino redaktoriai","design":"Dizainas","developer":"Programuotojas","voice":"Balsas"}}]]
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[18165,["$2","$3"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"TARP audiozinas"}],["$","meta","1",{"name":"description","content":"Audiozinas – tai zinas, pakviestas būti garsu. Aštuoni garso kūriniai iš TARP audiovizualinės poezijos festivalio: poezija, audiokomiksai, garso koliažai ir interviu."}],["$","meta","2",{"name":"application-name","content":"TARP audiozinas"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"name":"enter-route","content":"home"}],["$","meta","5",{"name":"enter-indexing","content":"index"}],["$","meta","6",{"name":"enter-page-name","content":"Pradžia"}],["$","meta","7",{"property":"og:title","content":"TARP audiozinas"}],["$","meta","8",{"property":"og:description","content":"Audiozinas – tai zinas, pakviestas būti garsu. Aštuoni garso kūriniai iš TARP audiovizualinės poezijos festivalio: poezija, audiokomiksai, garso koliažai ir interviu."}],["$","meta","9",{"property":"og:site_name","content":"TARP audiozinas"}],["$","meta","10",{"property":"og:locale","content":"lt_LT"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"TARP audiozinas"}],["$","meta","14",{"name":"twitter:description","content":"Audiozinas – tai zinas, pakviestas būti garsu. Aštuoni garso kūriniai iš TARP audiovizualinės poezijos festivalio: poezija, audiokomiksai, garso koliažai ir interviu."}],["$","link","15",{"rel":"icon","href":"/favicon.ico"}],["$","$L1d","16",{}]]
