@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ImageViewer, ScreenshotButton } from "@/components/site/image-viewer";
+import { LiveFrame } from "@/components/site/live-frame";
 import { Reveal } from "@/components/site/reveal";
 import { getProject, projects } from "@/data/projects";
 import { studio } from "@/data/studio";
@@ -14,9 +15,11 @@ const ProjectDetail = () => {
   const { slug } = useParams();
   const project = getProject(slug);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const [liveOpen, setLiveOpen] = useState(false);
 
   useEffect(() => {
     setViewerIndex(null);
+    setLiveOpen(false);
   }, [slug]);
   const texts = useProjectTexts();
   const categoryNames = useCategoryNames();
@@ -101,7 +104,7 @@ const ProjectDetail = () => {
               alt={project.title}
               loading="eager"
               imageClassName="aspect-[4/3] object-cover"
-              onOpen={() => setViewerIndex(0)}
+              onOpen={() => (project.live ? setLiveOpen(true) : setViewerIndex(0))}
             />
           </div>
         </Reveal>
@@ -223,6 +226,26 @@ const ProjectDetail = () => {
           </div>
         </Reveal>
       </section>
+
+      {project.live && (
+        <div className="shell mt-6">
+          <button
+            type="button"
+            onClick={() => setLiveOpen(true)}
+            className="group inline-flex items-center gap-2 rounded-sm border border-accent/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            {t("project.openLive")}
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+        </div>
+      )}
+
+      <LiveFrame
+        open={liveOpen}
+        src={project.live ?? ""}
+        title={project.title}
+        onClose={() => setLiveOpen(false)}
+      />
 
       <ImageViewer
         images={viewerImages}

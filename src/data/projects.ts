@@ -16,6 +16,8 @@ export interface Project {
   gallery: string[];
   /** Desktop page screenshots are shown stacked at full width; phone shots stay in the masonry grid. */
   galleryLayout?: "stack" | "masonry";
+  /** Hosted copy of the project shown in a fullscreen frame instead of the screenshot viewer. */
+  live?: string;
 }
 
 /**
@@ -91,6 +93,7 @@ export const projects: Project[] = [
   {
     slug: "myriorama",
     title: "Myriorama",
+    live: "/myriorama/index.html",
     year: "2017",
     client: "Vladas Dieninis & Gintautas Rožė",
     category: "creative",
