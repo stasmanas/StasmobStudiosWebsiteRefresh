@@ -62,6 +62,7 @@
   "project.meta.tags": "Tags",
   "project.gallery": "From the project",
   "project.openLive": "Open live project",
+  "project.livePreview": "Live preview",
   "viewer.label": "Project screenshots",
   "viewer.close": "Close fullscreen",
   "viewer.openLive": "Open in new tab",

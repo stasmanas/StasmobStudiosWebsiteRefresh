@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ImageViewer, ScreenshotButton } from "@/components/site/image-viewer";
 import { LiveFrame } from "@/components/site/live-frame";
@@ -106,10 +106,20 @@ const ProjectDetail = () => {
               src={project.cover}
               alt={project.title}
               loading="eager"
+              action={project.live ? "preview" : "zoom"}
               className="absolute inset-0 h-full w-full"
               imageClassName="h-full w-full object-cover object-center"
               onOpen={() => (project.live ? setLiveOpen(true) : setViewerIndex(0))}
-            />
+            >
+              {project.live && (
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/80 via-black/25 to-transparent p-3 sm:p-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#FFC800] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#171310] shadow-[0_10px_28px_-10px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <Play className="h-3 w-3 fill-current" />
+                    {t("project.livePreview")}
+                  </span>
+                </span>
+              )}
+            </ScreenshotButton>
           </div>
         </Reveal>
       </section>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minus, Play, Plus, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ViewerAmbient } from "./viewer-ambient";
 
@@ -372,6 +372,8 @@ interface ScreenshotButtonProps {
   className?: string;
   imageClassName?: string;
   loading?: "lazy" | "eager";
+  /** Hover glyph: a zoom icon for screenshots, a play icon when the cover opens a live preview. */
+  action?: "zoom" | "preview";
   children?: React.ReactNode;
 }
 
@@ -383,6 +385,7 @@ export const ScreenshotButton = ({
   className,
   imageClassName,
   loading = "lazy",
+  action = "zoom",
   children,
 }: ScreenshotButtonProps) => (
   <button
@@ -402,7 +405,11 @@ export const ScreenshotButton = ({
       aria-hidden="true"
       className="pointer-events-none absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#171310]/55 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
     >
-      <Maximize2 className="h-3.5 w-3.5" />
+      {action === "preview" ? (
+        <Play className="h-3.5 w-3.5 fill-current" />
+      ) : (
+        <Maximize2 className="h-3.5 w-3.5" />
+      )}
     </span>
     {children}
   </button>
