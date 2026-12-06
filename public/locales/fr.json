@@ -358,5 +358,9 @@
   "updates.releaseTwo.title": "La version 2.0 est en ligne",
   "updates.releaseTwo.text": "La version 2.0 apporte la nouvelle identité, des captures de projets rafraîchies depuis nos archives et une visionneuse plein écran pour les études de cas.",
   "updates.advent.title": "L'Avent à l'atelier",
-  "updates.advent.text": "Une neige discrète traverse le site jusqu'à l'Épiphanie, et le calendrier est ouvert pour les projets de janvier."
+  "updates.advent.text": "Une neige discrète traverse le site jusqu'à l'Épiphanie, et le calendrier est ouvert pour les projets de janvier.",
+  "updates.trashSignal.title": "TrashSignal est en ligne",
+  "updates.trashSignal.text": "Notre application pour nettoyer la planète est en ligne : un fil communautaire et des cartes pour signaler les lieux pollués et les nettoyer avec l'équipe TrashSignal.",
+  "updates.sjaskunas.title": "Un nouveau site pour Solveiga Jaskunas",
+  "updates.sjaskunas.text": "Sa plateforme personnelle est en ligne — parcours, sujets de conférence et mentorat, pour que les organisateurs et les fondateurs la joignent en quelques clics."
 }

@@ -1,6 +1,6 @@
 export interface StudioUpdate {
   /** Translation key stem: updates.<key>.title / .text */
-  key: "releaseTwo" | "culturePolicy" | "newMark" | "advent";
+  key: "releaseTwo" | "culturePolicy" | "newMark" | "advent" | "trashSignal" | "sjaskunas";
   date: string;
   channel: "linkedin" | "facebook";
   href: string;
@@ -31,5 +31,17 @@ export const updates: StudioUpdate[] = [
     date: "2026-12-04",
     channel: "facebook",
     href: "https://www.facebook.com/stasmobstudios",
+  },
+  {
+    key: "trashSignal",
+    date: "2026-12-06",
+    channel: "linkedin",
+    href: "https://www.linkedin.com/company/5385647",
+  },
+  {
+    key: "sjaskunas",
+    date: "2026-12-06",
+    channel: "linkedin",
+    href: "https://www.linkedin.com/company/5385647",
   },
 ];
