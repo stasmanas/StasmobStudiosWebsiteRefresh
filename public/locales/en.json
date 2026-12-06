@@ -358,5 +358,9 @@
   "updates.releaseTwo.title": "Version 2.0 is live",
   "updates.releaseTwo.text": "The 2.0 release brings the new identity, refreshed project screenshots from our own archive, and a fullscreen viewer for case studies.",
   "updates.advent.title": "Advent in the workshop",
-  "updates.advent.text": "A quiet snow drifts across the site until Epiphany, and the calendar is open for January projects."
+  "updates.advent.text": "A quiet snow drifts across the site until Epiphany, and the calendar is open for January projects.",
+  "updates.trashSignal.title": "TrashSignal is live",
+  "updates.trashSignal.text": "Our app for cleaning up the Earth is out: a community feed and maps for reporting trashy places and clearing them together with the TrashSignal team.",
+  "updates.sjaskunas.title": "A new site for Solveiga Jaskunas",
+  "updates.sjaskunas.text": "Her personal platform is online — story, speaking topics and mentoring, built so event organisers and founders reach her in a couple of clicks."
 }

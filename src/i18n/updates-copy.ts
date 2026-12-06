@@ -24,5 +24,15 @@ export const useStudioUpdates = () => {
       title: t("updates.advent.title"),
       text: t("updates.advent.text"),
     },
+    {
+      key: "trashSignal",
+      title: t("updates.trashSignal.title"),
+      text: t("updates.trashSignal.text"),
+    },
+    {
+      key: "sjaskunas",
+      title: t("updates.sjaskunas.title"),
+      text: t("updates.sjaskunas.text"),
+    },
   ];
 };
