@@ -109,7 +109,21 @@
   }
 
   .display {
-    @apply font-display font-normal leading-[0.95] tracking-[-0.02em];
+    @apply font-display font-normal leading-[0.92] tracking-[-0.025em];
+  }
+
+  /* Short positioning line: serif italic, set tight against the hero headline. */
+  .motto {
+    @apply font-display italic leading-[1.15] tracking-[-0.01em] text-foreground/90;
+  }
+
+  /* Small copper marker used next to labels and the motto. */
+  .tick {
+    @apply block h-1.5 w-1.5 shrink-0 bg-accent;
+  }
+
+  .meta-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground;
   }
 
   .rule {

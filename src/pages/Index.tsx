@@ -50,26 +50,29 @@ const Home = () => {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="shell pb-14 pt-14 sm:pt-20">
-          <Reveal className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
+          <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-y border-border/80 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+            <span className="inline-flex items-center gap-2">
               <MapPin className="h-3 w-3 text-accent" />
               {t("home.location")}
             </span>
-            <span className="hidden h-3 w-px bg-border sm:block" />
             <span>{t("home.since", { year: studio.founded })}</span>
-            <span className="hidden h-3 w-px bg-border sm:block" />
-            <span>{t("home.disciplines")}</span>
+            <span className="hidden sm:block">{t("home.disciplines")}</span>
           </Reveal>
 
-          <Reveal delay={80} className="mt-8">
-            <h1 className="display text-[clamp(2.7rem,7.2vw,6.1rem)] text-foreground">
+          <Reveal delay={80} className="mt-10">
+            <h1 className="display text-[clamp(2.8rem,8vw,7rem)] text-foreground">
               {t("home.hero.line1")}
               <br className="hidden sm:block" /> {t("home.hero.line2")}{" "}
               <em className="text-accent">{t("home.hero.accent")}</em>
             </h1>
           </Reveal>
 
-          <Reveal delay={160} className="mt-10 flex flex-col gap-8 border-t border-border pt-8 md:flex-row md:items-end md:justify-between">
+          <Reveal delay={140} className="mt-7 flex items-start gap-3">
+            <span aria-hidden="true" className="tick mt-2.5" />
+            <p className="motto text-[clamp(1.2rem,2.6vw,1.9rem)]">{t("brand.motto")}</p>
+          </Reveal>
+
+          <Reveal delay={200} className="mt-10 grid gap-8 border-t border-border pt-8 md:grid-cols-[1fr_auto] md:items-end">
             <p className="max-w-lg text-[15px] leading-relaxed text-muted-foreground">
               {t("home.hero.body", { claim: t("brand.claim") })}
             </p>
@@ -91,13 +94,13 @@ const Home = () => {
             </div>
           </Reveal>
 
-          <Reveal delay={220} className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
+          <Reveal delay={260} className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
             {heroPlates.map((project, index) => (
               <Link
                 key={project.slug}
                 to={`/work/${project.slug}`}
                 className={cn(
-                  "group relative block aspect-[4/3] self-start overflow-hidden rounded-sm border border-border bg-surface",
+                  "group relative block aspect-[4/3] self-start overflow-hidden rounded-sm border border-border bg-surface transition-colors duration-500 hover:border-accent/60",
                   index === 1 && "sm:mt-10",
                   index === 2 && "hidden sm:block sm:mt-20",
                 )}
@@ -108,21 +111,27 @@ const Home = () => {
                   crossOrigin="anonymous"
                   className="absolute inset-0 h-full w-full object-cover opacity-85 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
                 />
+                <span className="absolute left-0 top-0 z-10 bg-background/85 px-2 py-1 font-mono text-[9px] tabular-nums uppercase tracking-[0.18em] text-foreground/75 backdrop-blur-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 font-mono text-[9.5px] uppercase tracking-[0.18em] text-white transition-transform duration-500 group-hover:translate-y-0">
+                  {project.title}
+                </span>
               </Link>
             ))}
           </Reveal>
         </div>
 
         {/* Client marquee */}
-        <div className="relative overflow-hidden border-y border-border bg-surface py-4">
-          <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
+        <div className="relative overflow-hidden border-y border-border bg-surface py-3.5">
+          <div className="marquee-track flex w-max items-center gap-9 whitespace-nowrap">
             {[...clients, ...clients].map((client, index) => (
               <span
                 key={`${client}-${index}`}
-                className="flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
+                className="flex items-center gap-9 font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted-foreground"
               >
                 {client}
-                <span className="h-1 w-1 rounded-full bg-accent/70" />
+                <span className="h-1 w-1 bg-accent/70" />
               </span>
             ))}
           </div>
@@ -163,16 +172,17 @@ const Home = () => {
             <Reveal key={project.slug} delay={index * 50}>
               <Link
                 to={`/work/${project.slug}`}
-                className="group grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-border py-6 sm:grid-cols-[90px_1fr_auto]"
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-border py-6 transition-colors hover:border-accent/50 sm:grid-cols-[110px_1fr_auto]"
               >
-                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:block">
+                <span className="hidden items-center gap-2 font-mono text-[10.5px] tabular-nums uppercase tracking-[0.18em] text-muted-foreground sm:flex">
+                  <span aria-hidden="true" className="h-1 w-1 bg-accent/0 transition-colors duration-300 group-hover:bg-accent" />
                   {project.year}
                 </span>
-                <span className="flex flex-col gap-1">
-                  <span className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-foreground transition-colors group-hover:text-accent">
+                <span className="flex flex-col gap-1.5">
+                  <span className="font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.02] tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent">
                     {project.title}
                   </span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm leading-relaxed text-muted-foreground">
                     {projectTexts[project.slug].tagline}{" "}
                     <span className="sm:hidden">· {project.year}</span>
                   </span>
@@ -198,10 +208,10 @@ const Home = () => {
           {capabilities.map((capability, index) => (
             <Reveal key={capability.id} delay={index * 50}>
               <div className="group border-t border-border pt-5 transition-colors hover:border-accent/60">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="font-mono text-[10px] tabular-nums uppercase tracking-[0.2em] text-accent/80">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 font-display text-2xl leading-tight text-foreground">
+                <h3 className="mt-3 font-display text-[1.65rem] leading-[1.05] tracking-[-0.015em] text-foreground">
                   {capability.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -220,7 +230,11 @@ const Home = () => {
       <section className="shell pt-24">
         <div className="grid gap-12 border-t border-border pt-8 lg:grid-cols-[1fr_1.15fr]">
           <Reveal>
-            <p className="eyebrow">04 — {t("home.studio.label")}</p>
+            <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="tabular-nums text-accent">04</span>
+              <span aria-hidden="true" className="h-px w-8 bg-border" />
+              {t("home.studio.label")}
+            </p>
             <h2 className="mt-4 font-display text-[clamp(2.1rem,4vw,3.4rem)] leading-[1.02] text-foreground">
               {t("home.studio.title1")}
               <br /> {t("home.studio.title2")}
@@ -243,8 +257,10 @@ const Home = () => {
             <p className="text-[15px] leading-relaxed text-muted-foreground">{t("studio.about3")}</p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border pt-7 sm:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-[26px] leading-none text-foreground">{stat.value}</p>
+                <div key={stat.label} className="border-l border-border pl-4 first:border-l-0 first:pl-0">
+                  <p className="font-display text-[clamp(1.6rem,2.4vw,2rem)] leading-none tabular-nums tracking-[-0.02em] text-foreground">
+                    {stat.value}
+                  </p>
                   <p className="mt-2 font-mono text-[9.5px] uppercase leading-tight tracking-[0.16em] text-muted-foreground">
                     {stat.label}
                   </p>
@@ -295,7 +311,11 @@ const Home = () => {
           <div className="grain relative overflow-hidden rounded-sm border border-border bg-surface">
             <div className="relative z-10 grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16">
               <div>
-                <p className="eyebrow">06 — {t("home.contact.label")}</p>
+                <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  <span className="tabular-nums text-accent">06</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-border/80" />
+                  {t("home.contact.label")}
+                </p>
                 <h2 className="mt-4 display text-[clamp(2.2rem,5vw,4rem)] text-foreground">
                   {t("home.contact.title1")}
                   <br /> {t("home.contact.title2")}

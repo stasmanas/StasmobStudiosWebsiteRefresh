@@ -149,6 +149,11 @@ const Footer = () => {
   return (
     <footer className="mt-24 border-t border-border">
       <div className="shell py-14">
+        <div className="mb-12 flex items-center gap-4 border-b border-border pb-10">
+          <span aria-hidden="true" className="tick" />
+          <p className="motto max-w-2xl text-[clamp(1.35rem,3vw,2.15rem)]">{t("brand.motto")}</p>
+        </div>
+
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Wordmark />
