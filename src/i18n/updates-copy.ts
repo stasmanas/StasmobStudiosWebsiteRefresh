@@ -34,5 +34,15 @@ export const useStudioUpdates = () => {
       title: t("updates.sjaskunas.title"),
       text: t("updates.sjaskunas.text"),
     },
+    {
+      key: "myrioramaReborn",
+      title: t("updates.myrioramaReborn.title"),
+      text: t("updates.myrioramaReborn.text"),
+    },
+    {
+      key: "audiozinasTarp",
+      title: t("updates.audiozinasTarp.title"),
+      text: t("updates.audiozinasTarp.text"),
+    },
   ];
 };
