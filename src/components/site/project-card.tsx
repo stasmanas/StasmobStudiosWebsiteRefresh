@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/projects";
+import { PreviewImage } from "./preview-image";
 import { useCategoryNames, useProjectTexts } from "@/i18n/project-copy";
 
 interface ProjectCardProps {
@@ -22,13 +23,14 @@ export const ProjectCard = ({ project, index, showIndex = false, className }: Pr
       className={cn("group relative block focus-visible:outline-none", className)}
       aria-label={`${project.title} — ${text.tagline}`}
     >
-      <div className="hover-zoom relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-surface transition-colors duration-500 group-hover:border-accent/60 group-focus-visible:border-accent">
-        <img
+      <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-surface transition-colors duration-500 group-hover:border-accent/60 group-focus-visible:border-accent">
+        <PreviewImage
           src={project.cover}
           alt={project.title}
           loading="lazy"
-          crossOrigin="anonymous"
-          className="h-full w-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+          fit="cover"
+          className="h-full w-full"
+          imageClassName="transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.02]"
         />
         {showIndex && index !== undefined && (
           <span className="absolute left-4 top-4 inline-flex items-center bg-background/75 px-2 py-1 font-mono text-[9px] tabular-nums uppercase tracking-[0.2em] text-foreground/80 backdrop-blur-sm sm:left-5 sm:top-5">

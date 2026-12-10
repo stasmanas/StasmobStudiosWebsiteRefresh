@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Maximize2, Minus, Play, Plus, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ViewerAmbient } from "./viewer-ambient";
+import { PreviewImage } from "./preview-image";
 
 export interface ViewerImage {
   src: string;
@@ -374,6 +375,8 @@ interface ScreenshotButtonProps {
   loading?: "lazy" | "eager";
   /** Hover glyph: a zoom icon for screenshots, a play icon when the cover opens a live preview. */
   action?: "zoom" | "preview";
+  /** "cover" fills a sized box (project hero); "natural" follows the screenshot's own ratio. */
+  fit?: "cover" | "natural";
   children?: React.ReactNode;
 }
 
@@ -386,6 +389,7 @@ export const ScreenshotButton = ({
   imageClassName,
   loading = "lazy",
   action = "zoom",
+  fit = "natural",
   children,
 }: ScreenshotButtonProps) => (
   <button
@@ -394,12 +398,13 @@ export const ScreenshotButton = ({
     aria-label={alt}
     className={cn("group relative block w-full cursor-zoom-in text-left", className)}
   >
-    <img
+    <PreviewImage
       src={src}
       alt={alt}
       loading={loading}
-      crossOrigin="anonymous"
-      className={cn("w-full", imageClassName)}
+      fit={fit}
+      className={fit === "cover" ? "h-full w-full" : "w-full"}
+      imageClassName={imageClassName}
     />
     <span
       aria-hidden="true"
