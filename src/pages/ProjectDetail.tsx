@@ -9,9 +9,10 @@ import { Reveal } from "@/components/site/reveal";
 import { getProject, projects } from "@/data/projects";
 import { studio } from "@/data/studio";
 import { useCategoryNames, useProjectTexts } from "@/i18n/project-copy";
+import { localeTag, usePageMeta } from "@/lib/page-meta";
 
 const ProjectDetail = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { slug } = useParams();
   const project = getProject(slug);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -23,8 +24,24 @@ const ProjectDetail = () => {
   }, [slug]);
   const texts = useProjectTexts();
   const categoryNames = useCategoryNames();
+  const text = project ? texts[project.slug] : undefined;
 
-  if (!project) {
+  // Give every case study its own title, description and share card.
+  usePageMeta(
+    project && text
+      ? {
+          title: `${project.title} — ${project.year} · StasMobStudios`,
+          description: text.summary,
+          path: `/work/${project.slug}`,
+          image: project.cover,
+          imageAlt: `${project.title} — ${text.tagline}`,
+          type: "article",
+          locale: localeTag(i18n.resolvedLanguage ?? "en"),
+        }
+      : null,
+  );
+
+  if (!project || !text) {
     return (
       <SiteLayout>
         <section className="shell py-24">
@@ -46,7 +63,6 @@ const ProjectDetail = () => {
     );
   }
 
-  const text = texts[project.slug];
   const gallery = project.gallery.filter((image) => image !== project.cover);
   const stacked = project.galleryLayout === "stack";
   const hasGallery = gallery.length > 1;
