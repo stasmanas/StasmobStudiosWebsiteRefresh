@@ -20,26 +20,39 @@ export const SectionHeading = ({
   action,
   className,
 }: SectionHeadingProps) => (
-  <div className={cn("flex flex-col gap-6 border-t border-border pt-6 md:flex-row md:items-start md:justify-between", className)}>
-    <div className="flex gap-6">
-      <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">{index}</span>
-      <div className="max-w-xl">
-        <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] text-foreground">{title}</h2>
+  <div className={cn("relative border-t border-border pt-7", className)}>
+    {/* Copper tick marks where each numbered chapter opens. */}
+    <span aria-hidden="true" className="absolute -top-px left-0 h-px w-14 bg-accent" />
+
+    <div className="grid gap-5 md:grid-cols-[56px_1fr_auto] md:items-start md:gap-8">
+      <span className="font-mono text-[11px] tabular-nums uppercase tracking-[0.2em] text-accent">
+        {index}
+      </span>
+
+      <div className="max-w-2xl">
+        <h2 className="font-display text-[clamp(2.1rem,4vw,3.35rem)] leading-[0.98] tracking-[-0.02em] text-foreground">
+          {title}
+        </h2>
         {description && (
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        )}
+      </div>
+
+      <div className="md:pt-2">
+        {link ? (
+          <Link
+            to={link.to}
+            className="group inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+          >
+            {link.label}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        ) : (
+          action
         )}
       </div>
     </div>
-    {link ? (
-      <Link
-        to={link.to}
-        className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {link.label}
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-      </Link>
-    ) : (
-      action
-    )}
   </div>
 );
