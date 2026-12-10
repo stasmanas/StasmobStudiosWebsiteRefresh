@@ -191,6 +191,15 @@
     animation: logo-breathe 2.4s ease-in-out infinite;
   }
 
+  /* Dreamy loading mark for photo previews: floats, blinks, and holds a soft halo. */
+  .preview-logo {
+    animation: preview-logo-float 3.4s ease-in-out infinite;
+  }
+
+  .preview-halo {
+    animation: preview-halo 3.4s ease-in-out infinite;
+  }
+
   /* Backdrop reveal: the whole viewer fades in over the page. */
   .viewer-backdrop-in {
     animation: viewer-backdrop-in 420ms ease-out both;
@@ -234,7 +243,9 @@
       opacity: 1;
     }
 
-    .logo-breathe {
+    .logo-breathe,
+    .preview-logo,
+    .preview-halo {
       animation: none;
     }
 
@@ -254,6 +265,32 @@
   50% {
     opacity: 1;
     transform: scale(1.03);
+  }
+}
+
+@keyframes preview-logo-float {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(0, 5px, 0) scale(0.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.04);
+  }
+}
+
+@keyframes preview-halo {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(1.12);
   }
 }
 

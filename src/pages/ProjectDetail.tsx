@@ -107,8 +107,8 @@ const ProjectDetail = () => {
               alt={project.title}
               loading="eager"
               action={project.live ? "preview" : "zoom"}
+              fit="cover"
               className="absolute inset-0 h-full w-full"
-              imageClassName="h-full w-full object-cover object-center"
               onOpen={() => (project.live ? setLiveOpen(true) : setViewerIndex(0))}
             >
               {project.live && (

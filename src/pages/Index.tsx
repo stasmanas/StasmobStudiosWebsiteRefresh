@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ProjectCard } from "@/components/site/project-card";
+import { PreviewImage } from "@/components/site/preview-image";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { featuredProjects, projects } from "@/data/projects";
@@ -105,11 +106,12 @@ const Home = () => {
                   index === 2 && "hidden sm:block sm:mt-20",
                 )}
               >
-                <img
+                <PreviewImage
                   src={project.cover}
                   alt={project.title}
-                  crossOrigin="anonymous"
-                  className="absolute inset-0 h-full w-full object-cover opacity-85 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                  fit="cover"
+                  className="absolute inset-0 h-full w-full"
+                  imageClassName="transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <span className="absolute left-0 top-0 z-10 bg-background/85 px-2 py-1 font-mono text-[9px] tabular-nums uppercase tracking-[0.18em] text-foreground/75 backdrop-blur-sm">
                   {String(index + 1).padStart(2, "0")}
