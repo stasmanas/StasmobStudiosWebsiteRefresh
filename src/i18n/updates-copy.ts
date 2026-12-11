@@ -44,5 +44,10 @@ export const useStudioUpdates = () => {
       title: t("updates.audiozinasTarp.title"),
       text: t("updates.audiozinasTarp.text"),
     },
+    {
+      key: "prayOnMandala",
+      title: t("updates.prayOnMandala.title"),
+      text: t("updates.prayOnMandala.text"),
+    },
   ];
 };
