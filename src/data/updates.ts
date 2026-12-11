@@ -27,7 +27,7 @@ const entries: StudioUpdate[] = [
     key: "culturePolicy",
     date: "2026-11-24",
     channel: "linkedin",
-    href: "https://www.linkedin.com/company/5385647",
+    href: "https://stasmobstudios.com/culture",
   },
   {
     key: "releaseTwo",
@@ -39,7 +39,7 @@ const entries: StudioUpdate[] = [
     key: "myrioramaReborn",
     date: "2026-12-04",
     channel: "facebook",
-    href: "https://www.facebook.com/stasmobstudios",
+    href: "https://stasmobstudios.com/work/myriorama",
   },
   {
     key: "advent",
@@ -51,13 +51,13 @@ const entries: StudioUpdate[] = [
     key: "trashSignal",
     date: "2026-09-26",
     channel: "linkedin",
-    href: "https://www.linkedin.com/company/5385647",
+    href: "https://www.linkedin.com/company/trashsignal/",
   },
   {
     key: "sjaskunas",
     date: "2026-09-03",
     channel: "linkedin",
-    href: "https://www.linkedin.com/company/5385647",
+    href: "https://immigrantvoiceinhr.com",
   },
   {
     key: "prayOnMandala",
@@ -69,7 +69,7 @@ const entries: StudioUpdate[] = [
     key: "audiozinasTarp",
     date: "2026-12-07",
     channel: "linkedin",
-    href: "https://www.linkedin.com/company/5385647",
+    href: "https://stasmobstudios.com/work/audiozinas",
   },
 ];
 

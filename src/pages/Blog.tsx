@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/site-layout";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { updates } from "@/data/updates";
+import { SITE_URL } from "@/lib/page-meta";
 import { studio } from "@/data/studio";
 import { useStudioUpdates } from "@/i18n/updates-copy";
 
@@ -61,6 +62,16 @@ const Blog = () => {
           {updates.map((update, index) => {
             const text = texts.find((item) => item.key === update.key);
             const Icon = update.channel === "linkedin" ? Linkedin : Facebook;
+            // Notes can point at the studio's own pages or at the channel post.
+            const internal = update.href.startsWith(SITE_URL);
+            const internalPath = internal ? new URL(update.href).pathname : "";
+            const host = internal ? "" : new URL(update.href).hostname;
+            const channelLink = /(?:^|\.)(?:linkedin|facebook)\.com$/.test(host);
+            const linkLabel = internal
+              ? t("blog.readSite")
+              : channelLink
+                ? t("blog.read", { network: update.channel === "linkedin" ? "LinkedIn" : "Facebook" })
+                : t("blog.visitSite");
             return (
               <Reveal key={update.key} delay={index * 40}>
                 <article className="border-t border-border py-7">
@@ -82,15 +93,25 @@ const Blog = () => {
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {text?.text}
                   </p>
-                  <a
-                    href={update.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
-                  >
-                    {t("blog.read", { network: update.channel === "linkedin" ? "LinkedIn" : "Facebook" })}
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  {internal ? (
+                    <Link
+                      to={internalPath}
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
+                    >
+                      {linkLabel}
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={update.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
+                    >
+                      {linkLabel}
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </article>
               </Reveal>
             );

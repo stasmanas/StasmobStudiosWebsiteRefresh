@@ -346,6 +346,8 @@
   "blog.feedTitle": "Neuestes",
   "blog.feedDesc": "Kurze Notizen dazu, was sich geändert hat und warum.",
   "blog.read": "Auf {{network}} lesen",
+  "blog.readSite": "Auf der Studio-Website lesen",
+  "blog.visitSite": "Zur Website",
   "blog.followTitle": "Folgen Sie dem Studio",
   "blog.followText": "Beide Kanäle tragen dieselben Notizen — nehmen Sie den, den Sie wirklich öffnen.",
   "blog.ctaLabel": "Arbeiten Sie mit uns",
