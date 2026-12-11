@@ -346,6 +346,8 @@
   "blog.feedTitle": "Naujausia",
   "blog.feedDesc": "Trumpi užrašai apie tai, kas pasikeitė ir kodėl.",
   "blog.read": "Skaityti {{network}}",
+  "blog.readSite": "Skaityti studijos svetainėje",
+  "blog.visitSite": "Atverti svetainę",
   "blog.followTitle": "Sekite studiją",
   "blog.followText": "Abu kanalai skelbia tuos pačius užrašus — rinkitės tą, kurį tikrai atidarote.",
   "blog.ctaLabel": "Dirbkime kartu",

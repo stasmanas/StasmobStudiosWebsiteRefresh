@@ -346,6 +346,8 @@
   "blog.feedTitle": "Latest",
   "blog.feedDesc": "Short notes on what changed and why.",
   "blog.read": "Read on {{network}}",
+  "blog.readSite": "Read on the studio site",
+  "blog.visitSite": "Visit the site",
   "blog.followTitle": "Follow the studio",
   "blog.followText": "Both channels carry the same notes — pick the one you actually open.",
   "blog.ctaLabel": "Work with us",
