@@ -8,7 +8,8 @@ export interface StudioUpdate {
     | "trashSignal"
     | "sjaskunas"
     | "myrioramaReborn"
-    | "audiozinasTarp";
+    | "audiozinasTarp"
+    | "prayOnMandala";
   date: string;
   channel: "linkedin" | "facebook";
   href: string;
@@ -57,6 +58,12 @@ const entries: StudioUpdate[] = [
     date: "2026-09-03",
     channel: "linkedin",
     href: "https://www.linkedin.com/company/5385647",
+  },
+  {
+    key: "prayOnMandala",
+    date: "2026-10-25",
+    channel: "facebook",
+    href: "https://www.facebook.com/profile.php?id=61595775664818",
   },
   {
     key: "audiozinasTarp",
