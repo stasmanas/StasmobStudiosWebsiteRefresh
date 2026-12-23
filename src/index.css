@@ -126,11 +126,6 @@
     @apply font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground;
   }
 
-  /* Keeps the 16:9 video stage as wide as the screen allows without pushing past its height. */
-  .video-stage {
-    width: min(100%, calc((100vh - 124px) * 16 / 9));
-  }
-
   .rule {
     @apply border-t border-border;
   }
