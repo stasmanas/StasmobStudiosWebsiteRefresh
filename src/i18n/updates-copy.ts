@@ -49,5 +49,10 @@ export const useStudioUpdates = () => {
       title: t("updates.prayOnMandala.title"),
       text: t("updates.prayOnMandala.text"),
     },
+    {
+      key: "releaseTwoOne",
+      title: t("updates.releaseTwoOne.title"),
+      text: t("updates.releaseTwoOne.text"),
+    },
   ];
 };

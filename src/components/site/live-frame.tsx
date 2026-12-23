@@ -78,6 +78,90 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
 
   if (!open) return null;
 
+  const header = (
+    <>
+      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
+      <div className="flex items-center gap-2">
+        <a
+          href={externalHref ?? src}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
+        >
+          {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label={t("viewer.close")}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+    </>
+  );
+
+  const loading = !ready && (
+    <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-5">
+      <img
+        src="/stasmob-icon.svg"
+        alt=""
+        className="logo-breathe h-16 w-16 drop-shadow-[0_0_28px_rgba(255,200,0,0.35)] sm:h-20 sm:w-20"
+      />
+      <div className="w-48 sm:w-56">
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/15">
+          <div
+            className="h-full rounded-full bg-[#FFC800] transition-[width] duration-300 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div className="mt-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/55">
+          <span>{t("viewer.loading")}</span>
+          <span className="tabular-nums">{Math.round(progress)}%</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Films play edge to edge: the player owns the whole screen and keeps its own
+  // fullscreen control, while the title, new-tab link and close float on top.
+  if (kind === "video") {
+    return createPortal(
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[110] flex bg-black"
+      >
+        <ViewerAmbient />
+
+        <div className="relative z-10 h-full w-full overflow-hidden bg-black">
+          {loading}
+          <iframe
+            src={src}
+            title={title}
+            onLoad={finishLoading}
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            className={cn(
+              "h-full w-full border-0 transition-opacity duration-700 ease-out",
+              ready ? "opacity-100" : "opacity-0",
+            )}
+          />
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-4 pb-10 pt-3 text-white sm:px-6">
+          <div className="pointer-events-auto flex w-full items-center justify-between gap-4">{header}</div>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
   return createPortal(
     <div
       role="dialog"
@@ -88,63 +172,17 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
       <ViewerAmbient />
 
       <div className="relative z-10 flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
-        <div className="flex items-center gap-2">
-          <a
-            href={externalHref ?? src}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
-          >
-            {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label={t("viewer.close")}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        {header}
       </div>
 
-      <div
-        className={cn(
-          "relative z-10 flex min-h-0 flex-1 justify-center px-3 pb-3 sm:px-6 sm:pb-6",
-          kind === "video" ? "items-center" : "items-stretch",
-        )}
-      >
+      <div className="relative z-10 flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:pb-6">
         <div
           className={cn(
-            "relative overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
-            kind === "video" ? "video-stage aspect-video max-w-[1500px]" : "h-full w-full max-w-[1500px]",
-            ready ? (kind === "video" ? "bg-black" : "bg-white") : "bg-black/[0.43]",
+            "relative h-full w-full max-w-[1500px] overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+            ready ? "bg-white" : "bg-black/[0.43]",
           )}
         >
-          {!ready && (
-            <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-5">
-              <img
-                src="/stasmob-icon.svg"
-                alt=""
-                className="logo-breathe h-16 w-16 drop-shadow-[0_0_28px_rgba(255,200,0,0.35)] sm:h-20 sm:w-20"
-              />
-              <div className="w-48 sm:w-56">
-                <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/15">
-                  <div
-                    className="h-full rounded-full bg-[#FFC800] transition-[width] duration-300 ease-out"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/55">
-                  <span>{t("viewer.loading")}</span>
-                  <span className="tabular-nums">{Math.round(progress)}%</span>
-                </div>
-              </div>
-            </div>
-          )}
+          {loading}
 
           <iframe
             src={src}
@@ -154,11 +192,7 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
               "h-full w-full border-0 transition-opacity duration-700 ease-out",
               ready ? "opacity-100" : "opacity-0",
             )}
-            allow={
-              kind === "video"
-                ? "autoplay; encrypted-media; picture-in-picture; fullscreen"
-                : "autoplay; fullscreen"
-            }
+            allow="autoplay; fullscreen"
           />
         </div>
       </div>

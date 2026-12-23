@@ -9,7 +9,8 @@ export interface StudioUpdate {
     | "sjaskunas"
     | "myrioramaReborn"
     | "audiozinasTarp"
-    | "prayOnMandala";
+    | "prayOnMandala"
+    | "releaseTwoOne";
   date: string;
   channel: "linkedin" | "facebook";
   href: string;
@@ -58,6 +59,12 @@ const entries: StudioUpdate[] = [
     date: "2026-09-03",
     channel: "linkedin",
     href: "https://immigrantvoiceinhr.com",
+  },
+  {
+    key: "releaseTwoOne",
+    date: "2026-12-23",
+    channel: "facebook",
+    href: "https://www.facebook.com/stasmobstudios",
   },
   {
     key: "prayOnMandala",
