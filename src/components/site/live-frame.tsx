@@ -78,29 +78,33 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
 
   if (!open) return null;
 
+  const controls = (
+    <div className="flex items-center gap-2">
+      <a
+        href={externalHref ?? src}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
+      >
+        {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
+        <ArrowUpRight className="h-3 w-3" />
+      </a>
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label={t("viewer.close")}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+      >
+        <X className="h-5 w-5" />
+      </button>
+    </div>
+  );
+
   const header = (
     <>
       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
-      <div className="flex items-center gap-2">
-        <a
-          href={externalHref ?? src}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
-        >
-          {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
-          <ArrowUpRight className="h-3 w-3" />
-        </a>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label={t("viewer.close")}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
+      {controls}
     </>
   );
 
@@ -154,8 +158,9 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-4 pb-10 pt-3 text-white sm:px-6">
-          <div className="pointer-events-auto flex w-full items-center justify-between gap-4">{header}</div>
+        {/* YouTube shows its own title, so only our actions float here. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-end gap-4 bg-gradient-to-b from-black/70 via-black/30 to-transparent px-4 pb-10 pt-3 text-white sm:px-6">
+          <div className="pointer-events-auto">{controls}</div>
         </div>
       </div>,
       document.body,
