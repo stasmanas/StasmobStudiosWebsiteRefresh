@@ -11,11 +11,13 @@ interface LiveFrameProps {
   /** Original site, opened by the "new tab" action. Falls back to the hosted copy. */
   externalHref?: string;
   title: string;
+  /** "page" fills the frame; "video" keeps a 16:9 stage that fits the screen. */
+  kind?: "page" | "video";
   onClose: () => void;
 }
 
 /** Fullscreen frame that runs a hosted project page instead of a screenshot. */
-export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrameProps) => {
+export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClose }: LiveFrameProps) => {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -94,7 +96,7 @@ export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrame
             rel="noreferrer noopener"
             className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
           >
-            {t("viewer.openLive")}
+            {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
             <ArrowUpRight className="h-3 w-3" />
           </a>
           <button
@@ -109,11 +111,17 @@ export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrame
         </div>
       </div>
 
-      <div className="relative z-10 flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:pb-6">
+      <div
+        className={cn(
+          "relative z-10 flex min-h-0 flex-1 justify-center px-3 pb-3 sm:px-6 sm:pb-6",
+          kind === "video" ? "items-center" : "items-stretch",
+        )}
+      >
         <div
           className={cn(
-            "relative h-full w-full max-w-[1500px] overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
-            ready ? "bg-white" : "bg-black/[0.43]",
+            "relative overflow-hidden rounded-sm shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+            kind === "video" ? "video-stage aspect-video max-w-[1500px]" : "h-full w-full max-w-[1500px]",
+            ready ? (kind === "video" ? "bg-black" : "bg-white") : "bg-black/[0.43]",
           )}
         >
           {!ready && (
@@ -146,7 +154,11 @@ export const LiveFrame = ({ open, src, externalHref, title, onClose }: LiveFrame
               "h-full w-full border-0 transition-opacity duration-700 ease-out",
               ready ? "opacity-100" : "opacity-0",
             )}
-            allow="autoplay; fullscreen"
+            allow={
+              kind === "video"
+                ? "autoplay; encrypted-media; picture-in-picture; fullscreen"
+                : "autoplay; fullscreen"
+            }
           />
         </div>
       </div>

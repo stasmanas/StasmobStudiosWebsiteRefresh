@@ -22,6 +22,8 @@ export interface Project {
   live?: string;
   /** Original (external) site opened from the fullscreen frame. */
   liveExternal?: string;
+  /** YouTube video id opened in the fullscreen frame from the project hero. */
+  video?: string;
 }
 
 /**
@@ -87,6 +89,7 @@ export const projects: Project[] = [
   {
     slug: "dotstory",
     title: "DotStory",
+    video: "NLcoC0jy3Fo",
     year: "2017",
     client: "VšĮ „Verslas ar Menas“ — DotStory",
     category: "commerce",

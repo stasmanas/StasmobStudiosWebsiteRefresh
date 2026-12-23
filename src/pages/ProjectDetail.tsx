@@ -63,6 +63,18 @@ const ProjectDetail = () => {
     );
   }
 
+  // Live sites and films open in the same fullscreen frame from the hero.
+  const hasLivePreview = Boolean(project.live);
+  const hasVideoPreview = !hasLivePreview && Boolean(project.video);
+  const hasPreview = hasLivePreview || hasVideoPreview;
+  const previewSrc = hasLivePreview
+    ? (project.live as string)
+    : `https://www.youtube-nocookie.com/embed/${project.video}?autoplay=1&rel=0&modestbranding=1`;
+  const previewExternal = hasLivePreview
+    ? project.liveExternal
+    : `https://www.youtube.com/watch?v=${project.video}`;
+  const previewLabel = hasLivePreview ? t("project.livePreview") : t("project.videoPreview");
+
   const gallery = project.gallery.filter((image) => image !== project.cover);
   const stacked = project.galleryLayout === "stack";
   const hasGallery = gallery.length > 1;
@@ -122,16 +134,16 @@ const ProjectDetail = () => {
               src={project.cover}
               alt={project.title}
               loading="eager"
-              action={project.live ? "preview" : "zoom"}
+              action={hasPreview ? "preview" : "zoom"}
               fit="cover"
               className="absolute inset-0 h-full w-full"
-              onOpen={() => (project.live ? setLiveOpen(true) : setViewerIndex(0))}
+              onOpen={() => (hasPreview ? setLiveOpen(true) : setViewerIndex(0))}
             >
-              {project.live && (
+              {hasPreview && (
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/80 via-black/25 to-transparent p-3 sm:p-4">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#FFC800] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#171310] shadow-[0_10px_28px_-10px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:-translate-y-0.5">
                     <Play className="h-3 w-3 fill-current" />
-                    {t("project.livePreview")}
+                    {previewLabel}
                   </span>
                 </span>
               )}
@@ -257,14 +269,14 @@ const ProjectDetail = () => {
         </Reveal>
       </section>
 
-      {project.live && (
+      {hasPreview && (
         <div className="shell mt-6">
           <button
             type="button"
             onClick={() => setLiveOpen(true)}
             className="group inline-flex items-center gap-2 rounded-sm border border-accent/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
           >
-            {t("project.openLive")}
+            {hasLivePreview ? t("project.openLive") : previewLabel}
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
         </div>
@@ -272,9 +284,10 @@ const ProjectDetail = () => {
 
       <LiveFrame
         open={liveOpen}
-        src={project.live ?? ""}
-        externalHref={project.liveExternal}
+        src={previewSrc}
+        externalHref={previewExternal}
         title={project.title}
+        kind={hasLivePreview ? "page" : "video"}
         onClose={() => setLiveOpen(false)}
       />
 
