@@ -89,6 +89,17 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
 
   const controls = (
     <div className="flex items-center gap-2">
+      {kind === "video" && (
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-label={expanded ? t("viewer.exitFullscreen") : t("viewer.fullscreen")}
+          aria-pressed={expanded}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+        >
+          {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+        </button>
+      )}
       <a
         href={externalHref ?? src}
         target="_blank"
@@ -171,17 +182,6 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
               expanded ? "fixed inset-0 z-20 h-screen w-screen rounded-none ring-0 shadow-none" : "video-stage rounded-sm",
             )}
           >
-            {/* Frame toggle: fills the screen with the film and returns to the ambient stage. */}
-            <button
-              type="button"
-              onClick={() => setExpanded((value) => !value)}
-              aria-label={expanded ? t("viewer.exitFullscreen") : t("viewer.fullscreen")}
-              aria-pressed={expanded}
-              className="absolute left-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 hover:ring-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
-            >
-              {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-            </button>
-
             {loading}
 
             {videoSrc ? (
