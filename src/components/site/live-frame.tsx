@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Maximize2, Minimize2, X } from "lucide-react";
 import { ViewerAmbient } from "./viewer-ambient";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,8 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
   const restoreRef = useRef<HTMLElement | null>(null);
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);
+  // Video only: blow the stage up to the whole viewport and back.
+  const [expanded, setExpanded] = useState(false);
 
   // Ease the progress bar toward 92% while the page streams in, then complete it
   // when the iframe reports that every element has loaded.
@@ -32,11 +34,13 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
     if (!open) {
       setReady(false);
       setProgress(0);
+      setExpanded(false);
       return;
     }
 
     setReady(false);
     setProgress(0);
+    setExpanded(false);
     const started = Date.now();
     const tick = window.setInterval(() => {
       const elapsed = (Date.now() - started) / 1000;
@@ -67,7 +71,10 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      // Escape first steps out of the expanded film, then closes the frame.
+      if (expanded) setExpanded(false);
+      else onClose();
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -76,7 +83,7 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
       document.body.style.overflow = previousOverflow;
       restoreRef.current?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open, onClose, expanded]);
 
   if (!open) return null;
 
@@ -105,7 +112,9 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
 
   const header = (
     <>
-      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
+      {!expanded && (
+        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">{title}</span>
+      )}
       {controls}
     </>
   );
@@ -125,7 +134,7 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
           />
         </div>
         <div className="mt-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/55">
-          <span>{t("viewer.loading")}</span>
+          <span>{kind === "video" ? t("viewer.loadingVideo") : t("viewer.loading")}</span>
           <span className="tabular-nums">{Math.round(progress)}%</span>
         </div>
       </div>
@@ -144,16 +153,35 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
       >
         <ViewerAmbient />
 
-        <div className="relative z-10 flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
+        <div
+          className={cn(
+            "relative z-30 flex items-center gap-4 px-4 py-3 text-white sm:px-6",
+            expanded
+              ? "absolute inset-x-0 top-0 justify-end bg-[linear-gradient(to_left,rgba(0,0,0,0.8),rgba(0,0,0,0.25)_35%,transparent_60%)] pb-12"
+              : "justify-between",
+          )}
+        >
           {header}
         </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-3 pb-3 sm:px-6 sm:pb-6">
           <div
             className={cn(
-              "video-stage relative aspect-video overflow-hidden rounded-sm bg-black shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+              "relative aspect-video overflow-hidden bg-black shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+              expanded ? "fixed inset-0 z-20 h-screen w-screen rounded-none ring-0 shadow-none" : "video-stage rounded-sm",
             )}
           >
+            {/* Frame toggle: fills the screen with the film and returns to the ambient stage. */}
+            <button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              aria-label={expanded ? t("viewer.exitFullscreen") : t("viewer.fullscreen")}
+              aria-pressed={expanded}
+              className="absolute left-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-black/80 hover:ring-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+            >
+              {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            </button>
+
             {loading}
 
             {videoSrc ? (
