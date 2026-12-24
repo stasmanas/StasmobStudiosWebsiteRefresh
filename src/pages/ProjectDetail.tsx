@@ -70,6 +70,7 @@ const ProjectDetail = () => {
   const previewSrc = hasLivePreview
     ? (project.live as string)
     : `https://www.youtube-nocookie.com/embed/${project.video}?rel=0&modestbranding=1&playsinline=1`;
+  const previewVideo = hasVideoPreview ? project.videoFile : undefined;
   const previewExternal = hasLivePreview
     ? project.liveExternal
     : `https://www.youtube.com/watch?v=${project.video}`;
@@ -285,6 +286,7 @@ const ProjectDetail = () => {
       <LiveFrame
         open={liveOpen}
         src={previewSrc}
+        videoSrc={previewVideo}
         externalHref={previewExternal}
         title={project.title}
         kind={hasLivePreview ? "page" : "video"}

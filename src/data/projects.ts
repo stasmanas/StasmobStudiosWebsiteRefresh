@@ -24,6 +24,8 @@ export interface Project {
   liveExternal?: string;
   /** YouTube video id opened in the fullscreen frame from the project hero. */
   video?: string;
+  /** Hosted film played natively in the fullscreen frame (falls back to the embed). */
+  videoFile?: string;
 }
 
 /**
@@ -90,6 +92,7 @@ export const projects: Project[] = [
     slug: "dotstory",
     title: "DotStory",
     video: "NLcoC0jy3Fo",
+    videoFile: "/work/dotstory/dot-story.mp4",
     year: "2017",
     client: "VšĮ „Verslas ar Menas“ — DotStory",
     category: "commerce",

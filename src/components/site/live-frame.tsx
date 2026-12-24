@@ -13,11 +13,13 @@ interface LiveFrameProps {
   title: string;
   /** "page" fills the frame; "video" keeps a 16:9 stage that fits the screen. */
   kind?: "page" | "video";
+  /** Hosted video file; when present the film plays natively instead of the embed. */
+  videoSrc?: string;
   onClose: () => void;
 }
 
 /** Fullscreen frame that runs a hosted project page instead of a screenshot. */
-export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClose }: LiveFrameProps) => {
+export const LiveFrame = ({ open, src, externalHref, title, kind = "page", videoSrc, onClose }: LiveFrameProps) => {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -130,37 +132,60 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", onClo
     </div>
   );
 
-  // Films play edge to edge: the player owns the whole screen and keeps its own
-  // fullscreen control, while the title, new-tab link and close float on top.
+  // Films sit in the same ambient stage as the live sites: a 16:9 frame that fits
+  // the screen, the breathing mark while buffering, then the picture fades in.
   if (kind === "video") {
     return createPortal(
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[110] flex bg-black"
+        className="viewer-backdrop viewer-backdrop-in fixed inset-0 z-[110] flex flex-col bg-[#0d0b09]/80"
       >
         <ViewerAmbient />
 
-        <div className="relative z-10 h-full w-full overflow-hidden bg-black">
-          {loading}
-          <iframe
-            src={src}
-            title={title}
-            onLoad={finishLoading}
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            className={cn(
-              "h-full w-full border-0 transition-opacity duration-700 ease-out",
-              ready ? "opacity-100" : "opacity-0",
-            )}
-          />
+        <div className="relative z-10 flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6">
+          {header}
         </div>
 
-        {/* YouTube shows its own title, so only our actions float here. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-end gap-4 bg-gradient-to-b from-black/70 via-black/30 to-transparent px-4 pb-10 pt-3 text-white sm:px-6">
-          <div className="pointer-events-auto">{controls}</div>
+        <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-3 pb-3 sm:px-6 sm:pb-6">
+          <div
+            className={cn(
+              "video-stage relative aspect-video overflow-hidden rounded-sm bg-black shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+            )}
+          >
+            {loading}
+
+            {videoSrc ? (
+              <video
+                src={videoSrc}
+                controls
+                autoPlay
+                playsInline
+                preload="auto"
+                onCanPlay={finishLoading}
+                onLoadedData={finishLoading}
+                onError={finishLoading}
+                className={cn(
+                  "h-full w-full bg-black object-contain transition-opacity duration-700 ease-out",
+                  ready ? "opacity-100" : "opacity-0",
+                )}
+              />
+            ) : (
+              <iframe
+                src={src}
+                title={title}
+                onLoad={finishLoading}
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                className={cn(
+                  "h-full w-full border-0 transition-opacity duration-700 ease-out",
+                  ready ? "opacity-100" : "opacity-0",
+                )}
+              />
+            )}
+          </div>
         </div>
       </div>,
       document.body,
