@@ -203,7 +203,7 @@ export const projects: Project[] = [
     category: "apps",
     featured: false,
     cover: "/work/muze-android/cover.jpg",
-    gallery: ["/work/muze-android/g1.jpg", "/work/muze-android/g2.jpg"],
+    gallery: ["/work/muze-android/g1.jpg", "/work/muze-android/g2.jpg", "/work/muze-android/g3.jpg"],
     galleryLayout: "stack",
     coverInViewer: false,
   },
