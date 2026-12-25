@@ -1,10 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, CalendarClock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
 import { Reveal } from "@/components/site/reveal";
 import { studio } from "@/data/studio";
-import { openCalendlyPopup } from "@/lib/calendly";
+import { loadCalendly, openCalendlyPopup } from "@/lib/calendly";
 
 type TopicKey = "app" | "web" | "museum" | "other";
 
@@ -14,6 +14,14 @@ const Contact = () => {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<TopicKey>("app");
   const [message, setMessage] = useState("");
+
+  // Warm the scheduling widget once the page has settled, so the button opens it instantly.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void loadCalendly();
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const topics: { key: TopicKey; label: string }[] = [
     { key: "app", label: t("contact.topic.app") },
@@ -126,6 +134,12 @@ const Contact = () => {
               <button
                 type="button"
                 onClick={openCalendlyPopup}
+                onPointerEnter={() => {
+                  void loadCalendly();
+                }}
+                onFocus={() => {
+                  void loadCalendly();
+                }}
                 className="group mt-4 inline-flex items-center gap-2 rounded-sm border border-accent/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 <CalendarClock className="h-3.5 w-3.5" />
