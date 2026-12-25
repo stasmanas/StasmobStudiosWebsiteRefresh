@@ -7,10 +7,30 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { LiveFrame } from "@/components/site/live-frame";
 import { updates } from "@/data/updates";
-import { greeting } from "@/data/greeting";
+import { greeting, strawGardenUrl } from "@/data/greeting";
 import { SITE_URL } from "@/lib/page-meta";
 import { studio } from "@/data/studio";
 import { useStudioUpdates } from "@/i18n/updates-copy";
+
+/** Notes mark words with [[double brackets]] when they link to further reading. */
+const renderNote = (text?: string) => {
+  if (!text) return null;
+  return text.split(/(\[\[[^\]]+\]\])/g).map((part, index) =>
+    part.startsWith("[[") ? (
+      <a
+        key={index}
+        href={strawGardenUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="text-foreground underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+      >
+        {part.slice(2, -2)}
+      </a>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
+};
 
 const channels = [
   {
@@ -95,16 +115,37 @@ const Blog = () => {
                     {text?.title}
                   </h3>
                   <p className="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                    {text?.text}
+                    {renderNote(text?.text)}
                   </p>
                   {update.video ? (
                     <button
                       type="button"
                       onClick={() => setFilm(update.video as string)}
-                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
+                      aria-label={t("greeting.open")}
+                      className="group mt-5 flex items-center gap-4 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                     >
-                      {t("greeting.open")}
-                      <Play className="h-3 w-3 fill-current" />
+                      <span className="relative block w-[92px] shrink-0 overflow-hidden rounded-sm border border-border bg-surface transition-colors duration-300 group-hover:border-accent/70">
+                        <img
+                          src={greeting.poster}
+                          alt=""
+                          loading="lazy"
+                          className="aspect-[4/5] w-full object-cover"
+                        />
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors duration-300 group-hover:bg-black/5">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFC800]/70 bg-black/50 text-[#FFC800] transition-transform duration-300 group-hover:scale-105">
+                            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                          </span>
+                        </span>
+                      </span>
+                      <span className="flex flex-col items-start gap-2">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+                          {t("greeting.title")} · {greeting.duration}
+                        </span>
+                        <span className="inline-flex items-center gap-2 rounded-sm border border-accent/50 bg-accent/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent transition-colors group-hover:border-accent group-hover:bg-accent/20">
+                          {t("greeting.open")}
+                          <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+                        </span>
+                      </span>
                     </button>
                   ) : internal ? (
                     <Link
