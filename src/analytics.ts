@@ -3,6 +3,7 @@ import {
   replaceEventDefinitions,
   type EventDefinition,
 } from '@enter-pro/analytics-sdk';
+import { canUseCookies } from '@/lib/cookie-access';
 
 type EventDefinitionsPayload =
   | EventDefinition[]
@@ -56,11 +57,24 @@ async function loadEventDefinitions(): Promise<EventDefinition[]> {
 }
 
 export function bootstrapGeneratedSiteAnalytics(): void {
-  bootstrapEnterAnalytics();
+  // Sandboxed preview frames and strict privacy modes can make document.cookie
+  // throw. Analytics needs a visitor identity, so skip it rather than stopping
+  // the app before React has rendered.
+  if (!canUseCookies()) {
+    return;
+  }
 
-  void loadEventDefinitions().then((definitions) => {
-    if (definitions.length > 0) {
-      replaceEventDefinitions(definitions);
-    }
-  });
+  try {
+    bootstrapEnterAnalytics();
+  } catch {
+    return;
+  }
+
+  void loadEventDefinitions()
+    .then((definitions) => {
+      if (definitions.length > 0) {
+        replaceEventDefinitions(definitions);
+      }
+    })
+    .catch(() => {});
 }

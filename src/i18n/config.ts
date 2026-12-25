@@ -9,12 +9,14 @@ import {
   normalizeLanguage,
   supportedLngs,
 } from "./util";
+import { canUseCookies } from "@/lib/cookie-access";
 
 export * from "./util";
 
 const baseUrl = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const cookiesAvailable = canUseCookies();
 
 // Bundle every public/locales file at build time and pass them as synchronous
 // `resources`. This makes t() return real strings on the very first paint instead
@@ -45,9 +47,11 @@ void i18n
     partialBundledLanguages: true,
     backend: { loadPath: `${baseUrl}locales/{{lng}}.json` },
     detection: {
-      order: ["cookie", "navigator", "htmlTag"],
+      // A sandboxed preview blocks document.cookie; the detector would throw
+      // while resolving the language, so fall back to browser-provided hints.
+      order: cookiesAvailable ? ["cookie", "navigator", "htmlTag"] : ["navigator", "htmlTag"],
       lookupCookie: "i18next",
-      caches: ["cookie"],
+      caches: cookiesAvailable ? ["cookie"] : [],
       convertDetectedLanguage: (l) => normalizeLanguage(l) ?? fallbackLng,
     },
     keySeparator: false,
