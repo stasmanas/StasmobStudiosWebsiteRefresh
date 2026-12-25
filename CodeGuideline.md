@@ -29,6 +29,7 @@ project-root/
   - *Group related components into subdirectories if they share a domain or feature (e.g., `form/`, `charts/`).*
 - **src/hooks/**: Custom React hooks. Each file should export a single hook focused on one responsibility.
 - **src/lib/**: Utility functions and libraries that are not React components or hooks.
+  - `cookie-access.ts`: checks whether `document.cookie` is readable, so cookie-backed features can be skipped in sandboxed preview frames.
 - **src/pages/**: All route-level pages.  
   - *Each page should have its own subdirectory if it contains more than a single file or has related logic/components.*
 - **src/App.tsx**: Sets up global providers.
