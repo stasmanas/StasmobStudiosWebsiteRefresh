@@ -11,11 +11,21 @@
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#110f0e" />
+  <!-- Fonts: the site sets Instrument Serif, Inter and JetBrains Mono only.
+       The preview/build tool would otherwise inject its full default family list as a
+       render-blocking stylesheet; naming it here keeps the page off that critical path.
+       Default list (not loaded): https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Funnel+Display:wght@300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@200..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
+  <!-- Fonts load off the critical path: the page paints with fallbacks, then swaps. -->
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet">
+  </noscript>
   <title>StasMobStudios — Mobile, web and digital craft, since 2011</title>
   <meta name="description"
     content="StasMobStudios is a Vilnius based product studio building mobile applications, web platforms, museum guides and cloud infrastructure since 2011." />
@@ -39,21 +49,23 @@
   <meta name="twitter:image" content="/og-image.jpg" />
   <meta name="twitter:image:alt" content="StasMobStudios — mobile, web and cultural experiences" />
 
-  <!-- Calendly scheduling popup -->
-  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
-  <script async src="https://assets.calendly.com/assets/external/widget.js"></script>
-
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0X6MFNJ0G2"></script>
+  <!-- Google Analytics (GA4). The tag itself joins after the page has loaded, so a
+       slow or blocked tag host never holds up rendering; early events queue in dataLayer. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-0X6MFNJ0G2', { send_page_view: false });
+    window.addEventListener('load', function () {
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-0X6MFNJ0G2';
+      document.head.appendChild(tag);
+    });
   </script>
 </head>
 
-<body>
+<body style="background-color: #110f0e">
   <div id="root"></div>
   <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
   <script type="module" src="/src/main.tsx"></script>
