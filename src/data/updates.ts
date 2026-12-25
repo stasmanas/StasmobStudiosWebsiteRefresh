@@ -10,10 +10,13 @@ export interface StudioUpdate {
     | "myrioramaReborn"
     | "audiozinasTarp"
     | "prayOnMandala"
-    | "releaseTwoOne";
+    | "releaseTwoOne"
+    | "greeting";
   date: string;
   channel: "linkedin" | "facebook";
   href: string;
+  /** Hosted film opened by the note's action instead of an external link. */
+  video?: string;
 }
 
 /** Studio notes that mirror what we post on the company pages. */
@@ -59,6 +62,13 @@ const entries: StudioUpdate[] = [
     date: "2026-09-03",
     channel: "linkedin",
     href: "https://immigrantvoiceinhr.com",
+  },
+  {
+    key: "greeting",
+    date: "2026-12-25",
+    channel: "facebook",
+    href: "https://www.facebook.com/stasmobstudios",
+    video: "/video/greeting.mp4",
   },
   {
     key: "releaseTwoOne",

@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight, Facebook, Linkedin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Facebook, Linkedin, Play } from "lucide-react";
 import { SiteLayout } from "@/components/site/site-layout";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
+import { LiveFrame } from "@/components/site/live-frame";
 import { updates } from "@/data/updates";
+import { greeting } from "@/data/greeting";
 import { SITE_URL } from "@/lib/page-meta";
 import { studio } from "@/data/studio";
 import { useStudioUpdates } from "@/i18n/updates-copy";
@@ -28,6 +31,7 @@ const Blog = () => {
   const { t, i18n } = useTranslation();
   const texts = useStudioUpdates();
   const locale = i18n.resolvedLanguage ?? "en";
+  const [film, setFilm] = useState<string | null>(null);
 
   const formatDate = (value: string) =>
     new Date(value).toLocaleDateString(locale, {
@@ -90,10 +94,19 @@ const Blog = () => {
                   <h3 className="mt-3 font-display text-2xl leading-tight text-foreground sm:text-[28px]">
                     {text?.title}
                   </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
                     {text?.text}
                   </p>
-                  {internal ? (
+                  {update.video ? (
+                    <button
+                      type="button"
+                      onClick={() => setFilm(update.video as string)}
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
+                    >
+                      {t("greeting.open")}
+                      <Play className="h-3 w-3 fill-current" />
+                    </button>
+                  ) : internal ? (
                     <Link
                       to={internalPath}
                       className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent/80"
@@ -169,6 +182,17 @@ const Blog = () => {
           </div>
         </Reveal>
       </section>
+
+      <LiveFrame
+        open={Boolean(film)}
+        src=""
+        videoSrc={film ?? undefined}
+        title={t("greeting.title")}
+        kind="video"
+        showExternal={false}
+        aspect={greeting.aspect}
+        onClose={() => setFilm(null)}
+      />
     </SiteLayout>
   );
 };

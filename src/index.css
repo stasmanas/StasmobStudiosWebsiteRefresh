@@ -126,11 +126,6 @@
     @apply font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground;
   }
 
-  /* Keeps the 16:9 video stage as wide as the screen allows without pushing past its height. */
-  .video-stage {
-    width: min(100%, calc((100vh - 148px) * 16 / 9));
-  }
-
   .rule {
     @apply border-t border-border;
   }
@@ -205,6 +200,32 @@
     animation: preview-halo 3.4s ease-in-out infinite;
   }
 
+  /* Seasonal greeting tree: gentle sway, twinkling ornaments, bobbing presents. */
+  .tree-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: tree-sway 6.5s ease-in-out infinite;
+  }
+
+  .tree-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tree-star 2.8s ease-in-out infinite;
+  }
+
+  .tree-ornament {
+    animation: tree-twinkle 3.2s ease-in-out infinite;
+  }
+
+  .tree-gift {
+    animation: tree-gift-bob 3.4s ease-in-out infinite;
+    transition: transform 0.35s ease;
+  }
+
+  .group:hover .tree-gift {
+    transform: scale(1.06);
+  }
+
   /* Backdrop reveal: the whole viewer fades in over the page. */
   .viewer-backdrop-in {
     animation: viewer-backdrop-in 420ms ease-out both;
@@ -250,7 +271,11 @@
 
     .logo-breathe,
     .preview-logo,
-    .preview-halo {
+    .preview-halo,
+    .tree-sway,
+    .tree-star,
+    .tree-ornament,
+    .tree-gift {
       animation: none;
     }
 
@@ -270,6 +295,52 @@
   50% {
     opacity: 1;
     transform: scale(1.03);
+  }
+}
+
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes tree-star {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes tree-twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tree-gift-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -2.5px;
   }
 }
 

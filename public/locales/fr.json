@@ -13,6 +13,9 @@
   "brand.tagline": "Nous sommes un studio innovant de développement d'applications mobiles et de sites web.",
   "brand.claim": "Tout commence par le respect de votre propre métier.",
   "brand.motto": "Le point de vue d'abord. Les pixels ensuite.",
+  "greeting.title": "Vœux de saison",
+  "greeting.invite": "Ouvrez les cadeaux",
+  "greeting.open": "Ouvrir les vœux",
   "footer.blurb": "{{tagline}} À Vilnius depuis {{year}}.",
   "footer.follow": "Suivre",
   "footer.navigate": "Navigation",
@@ -378,5 +381,7 @@
   "updates.prayOnMandala.title": "Pray on Mandala est en ligne",
   "updates.prayOnMandala.text": "Le site est en ligne : méditation mandala et une boutique de miel de montagne, de malas et de coffrets sacrés venus du Népal. Suivez le projet sur sa nouvelle page Facebook.",
   "updates.releaseTwoOne.title": "La version 2.1 est en ligne",
-  "updates.releaseTwoOne.text": "Les aperçus plein écran ouvrent désormais des sites en direct et du film : Myriorama et Audiozinas tournent dans leurs études de cas, et Dot Story lance sa vidéo depuis l'image d'en-tête. Le portfolio gagne aussi une mise en page éditoriale plus nette et une carte de partage par projet."
+  "updates.releaseTwoOne.text": "Les aperçus plein écran ouvrent désormais des sites en direct et du film : Myriorama et Audiozinas tournent dans leurs études de cas, et Dot Story lance sa vidéo depuis l'image d'en-tête. Le portfolio gagne aussi une mise en page éditoriale plus nette et une carte de partage par projet.",
+  "updates.greeting.title": "Meilleurs vœux",
+  "updates.greeting.text": "Cette année, nous avons tissé nos vœux comme un sodas, l'ornement traditionnel lituanien en paille : à partir d'un seul point, ligne après ligne. C'est ainsi que naissent nos projets, aussi.\n\nMerci à nos clients, partenaires et amis de créer avec nous. Que 2027 soit lumineuse, calme et audacieuse ! ✨\n\nL'équipe StasMobStudios\nwww.stasmobstudios.com"
 }
