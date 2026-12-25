@@ -13,6 +13,9 @@
   "brand.tagline": "Esame novatoriška mobiliųjų programėlių ir interneto svetainių kūrimo studija.",
   "brand.claim": "Viskas prasideda nuo pagarbos savo verslui.",
   "brand.motto": "Pirmiausia požiūris. Paskui pikseliai.",
+  "greeting.title": "Šventinis sveikinimas",
+  "greeting.invite": "Atverk dovanas",
+  "greeting.open": "Atverti sveikinimą",
   "footer.blurb": "{{tagline}} Kurti Vilniuje nuo {{year}} m.",
   "footer.follow": "Sekite",
   "footer.navigate": "Naršyti",
@@ -378,5 +381,7 @@
   "updates.prayOnMandala.title": "„Pray on Mandala“ jau veikia",
   "updates.prayOnMandala.text": "Svetainė jau internete: mandalos meditacijos ir kalnų medaus, malų bei šventų rinkinių parduotuvė iš Nepalo. Sekite projektą naujame „Facebook“ puslapyje.",
   "updates.releaseTwoOne.title": "„2.1“ versija jau veikia",
-  "updates.releaseTwoOne.text": "Viso ekrano peržiūros dabar atveria gyvas svetaines ir filmą: „Myriorama“ bei „Audiozinas“ veikia savo aprašymuose, o „DotStory“ paleidžia vaizdo įrašą nuo viršelio. Portfelis taip pat atsinaujino švaresniu redakciniu maketu ir atskiru bendrinimo paveikslėliu kiekvienam projektui."
+  "updates.releaseTwoOne.text": "Viso ekrano peržiūros dabar atveria gyvas svetaines ir filmą: „Myriorama“ bei „Audiozinas“ veikia savo aprašymuose, o „DotStory“ paleidžia vaizdo įrašą nuo viršelio. Portfelis taip pat atsinaujino švaresniu redakciniu maketu ir atskiru bendrinimo paveikslėliu kiekvienam projektui.",
+  "updates.greeting.title": "Kalėdinis sveikinimas",
+  "updates.greeting.text": "Šiemet savo sveikinimą nupynėme kaip sodą – tradicinį lietuvišką šiaudų papuošalą: iš vieno taško, eilutė po eilutės. Taip gimsta ir mūsų projektai.\n\nDėkojame klientams, partneriams ir draugams, kad kuriame kartu. Tegul 2027-ieji būna šviesūs, ramūs ir drąsūs! ✨\n\nStasMobStudios komanda\nwww.stasmobstudios.com"
 }

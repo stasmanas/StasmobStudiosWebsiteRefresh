@@ -15,11 +15,25 @@ interface LiveFrameProps {
   kind?: "page" | "video";
   /** Hosted video file; when present the film plays natively instead of the embed. */
   videoSrc?: string;
+  /** Hide the external link (for films that only live on the site). */
+  showExternal?: boolean;
+  /** Starting stage shape for films whose metadata has not loaded yet. */
+  aspect?: number;
   onClose: () => void;
 }
 
 /** Fullscreen frame that runs a hosted project page instead of a screenshot. */
-export const LiveFrame = ({ open, src, externalHref, title, kind = "page", videoSrc, onClose }: LiveFrameProps) => {
+export const LiveFrame = ({
+  open,
+  src,
+  externalHref,
+  title,
+  kind = "page",
+  videoSrc,
+  showExternal = true,
+  aspect,
+  onClose,
+}: LiveFrameProps) => {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -27,6 +41,8 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
   const [progress, setProgress] = useState(0);
   // Video only: blow the stage up to the whole viewport and back.
   const [expanded, setExpanded] = useState(false);
+  // Video only: the stage follows the film's own aspect (16:9, 4:5 phone film, ...).
+  const [ratio, setRatio] = useState(aspect ?? 16 / 9);
 
   // Ease the progress bar toward 92% while the page streams in, then complete it
   // when the iframe reports that every element has loaded.
@@ -35,12 +51,14 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
       setReady(false);
       setProgress(0);
       setExpanded(false);
+      setRatio(aspect ?? 16 / 9);
       return;
     }
 
     setReady(false);
     setProgress(0);
     setExpanded(false);
+    setRatio(aspect ?? 16 / 9);
     const started = Date.now();
     const tick = window.setInterval(() => {
       const elapsed = (Date.now() - started) / 1000;
@@ -55,7 +73,7 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
       window.clearInterval(tick);
       window.clearTimeout(fallback);
     };
-  }, [open, src]);
+  }, [open, src, aspect]);
 
   const finishLoading = () => {
     setProgress(100);
@@ -100,15 +118,17 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
           {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
         </button>
       )}
-      <a
-        href={externalHref ?? src}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
-      >
-        {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
-        <ArrowUpRight className="h-3 w-3" />
-      </a>
+      {showExternal && (
+        <a
+          href={externalHref ?? src}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-[#FFC800] hover:text-[#FFC800]"
+        >
+          {kind === "video" ? t("viewer.openVideo") : t("viewer.openLive")}
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      )}
       <button
         ref={closeRef}
         type="button"
@@ -178,9 +198,14 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
         <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-3 pb-3 sm:px-6 sm:pb-6">
           <div
             className={cn(
-              "relative aspect-video overflow-hidden bg-black shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
-              expanded ? "fixed inset-0 z-20 h-screen w-screen rounded-none ring-0 shadow-none" : "video-stage rounded-sm",
+              "relative overflow-hidden bg-black shadow-[0_40px_110px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-colors duration-500",
+              expanded ? "fixed inset-0 z-20 h-screen w-screen rounded-none ring-0 shadow-none" : "rounded-sm",
             )}
+            style={
+              expanded
+                ? undefined
+                : { aspectRatio: `${ratio}`, width: `min(100%, calc((100vh - 148px) * ${ratio}))` }
+            }
           >
             {loading}
 
@@ -191,6 +216,10 @@ export const LiveFrame = ({ open, src, externalHref, title, kind = "page", video
                 autoPlay
                 playsInline
                 preload="auto"
+                onLoadedMetadata={(event) => {
+                  const video = event.currentTarget;
+                  if (video.videoWidth && video.videoHeight) setRatio(video.videoWidth / video.videoHeight);
+                }}
                 onCanPlay={finishLoading}
                 onLoadedData={finishLoading}
                 onError={finishLoading}

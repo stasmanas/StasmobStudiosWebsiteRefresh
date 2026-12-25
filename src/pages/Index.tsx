@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
@@ -5,10 +6,14 @@ import { cn } from "@/lib/utils";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ProjectCard } from "@/components/site/project-card";
 import { PreviewImage } from "@/components/site/preview-image";
+import { GreetingTree } from "@/components/site/greeting-tree";
+import { LiveFrame } from "@/components/site/live-frame";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { featuredProjects, projects } from "@/data/projects";
 import { studio, team } from "@/data/studio";
+import { greeting } from "@/data/greeting";
+import { inAdventSeason } from "@/lib/season";
 import { useCapabilities, useTeamTexts } from "@/i18n/studio-copy";
 import { useProjectTexts } from "@/i18n/project-copy";
 
@@ -32,6 +37,8 @@ const Home = () => {
   const projectTexts = useProjectTexts();
   const capabilities = useCapabilities();
   const teamTexts = useTeamTexts();
+  const [greetingOpen, setGreetingOpen] = useState(false);
+  const showGreeting = inAdventSeason();
 
   const heroWork = featuredProjects.slice(0, 6);
   const recent = projects.filter((project) => Number(project.year) >= 2023);
@@ -51,6 +58,12 @@ const Home = () => {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="shell pb-14 pt-14 sm:pt-20">
+          {showGreeting && (
+            <Reveal className="mb-10">
+              <GreetingTree onOpen={() => setGreetingOpen(true)} />
+            </Reveal>
+          )}
+
           <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-y border-border/80 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-3 w-3 text-accent" />
@@ -355,6 +368,17 @@ const Home = () => {
           </div>
         </Reveal>
       </section>
+
+      <LiveFrame
+        open={greetingOpen}
+        src=""
+        videoSrc={greeting.video}
+        title={t("greeting.title")}
+        kind="video"
+        showExternal={false}
+        aspect={greeting.aspect}
+        onClose={() => setGreetingOpen(false)}
+      />
     </SiteLayout>
   );
 };

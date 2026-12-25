@@ -54,5 +54,10 @@ export const useStudioUpdates = () => {
       title: t("updates.releaseTwoOne.title"),
       text: t("updates.releaseTwoOne.text"),
     },
+    {
+      key: "greeting",
+      title: t("updates.greeting.title"),
+      text: t("updates.greeting.text"),
+    },
   ];
 };

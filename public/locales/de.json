@@ -13,6 +13,9 @@
   "brand.tagline": "Wir sind ein innovatives Studio für mobile Anwendungen und Webentwicklung.",
   "brand.claim": "Alles beginnt mit Respekt vor dem eigenen Geschäft.",
   "brand.motto": "Erst die Haltung. Dann die Pixel.",
+  "greeting.title": "Weihnachtsgruß",
+  "greeting.invite": "Geschenke öffnen",
+  "greeting.open": "Gruß öffnen",
   "footer.blurb": "{{tagline}} Seit {{year}} in Vilnius.",
   "footer.follow": "Folgen",
   "footer.navigate": "Navigation",
@@ -378,5 +381,7 @@
   "updates.prayOnMandala.title": "Pray on Mandala ist online",
   "updates.prayOnMandala.text": "Die Seite ist online: Mandala-Meditation und ein Laden für BergHonig, Malas und heilige Pakete aus Nepal. Folge dem Projekt auf der neuen Facebook-Seite.",
   "updates.releaseTwoOne.title": "Version 2.1 ist online",
-  "updates.releaseTwoOne.text": "Vollbild-Vorschauen öffnen jetzt Live-Websites und Film: Myriorama und Audiozinas laufen in ihren Fallstudien, und Dot Story spielt sein Video direkt vom Titelbild. Das Portfolio hat zudem ein geschärftes redaktionelles Layout und eine eigene Sharing-Karte pro Projekt erhalten."
+  "updates.releaseTwoOne.text": "Vollbild-Vorschauen öffnen jetzt Live-Websites und Film: Myriorama und Audiozinas laufen in ihren Fallstudien, und Dot Story spielt sein Video direkt vom Titelbild. Das Portfolio hat zudem ein geschärftes redaktionelles Layout und eine eigene Sharing-Karte pro Projekt erhalten.",
+  "updates.greeting.title": "Weihnachtsgrüße",
+  "updates.greeting.text": "Dieses Jahr haben wir unseren Gruß wie einen Sodas gewoben – ein traditionelles litauisches Stroh-Ornament: aus einem einzigen Punkt, Linie für Linie. So entstehen auch unsere Projekte.\n\nDanke an unsere Kunden, Partner und Freunde, dass sie mit uns gestalten. Möge 2027 hell, ruhig und mutig werden! ✨\n\nDas StasMobStudios-Team\nwww.stasmobstudios.com"
 }
