@@ -222,6 +222,16 @@
     transition: transform 0.35s ease;
   }
 
+  .tree-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tree-halo 6s ease-in-out infinite;
+  }
+
+  .tree-drift {
+    animation: tree-drift 7.5s linear infinite;
+  }
+
   .group:hover .tree-gift {
     transform: scale(1.06);
   }
@@ -275,7 +285,9 @@
     .tree-sway,
     .tree-star,
     .tree-ornament,
-    .tree-gift {
+    .tree-gift,
+    .tree-halo,
+    .tree-drift {
       animation: none;
     }
 
@@ -295,6 +307,35 @@
   50% {
     opacity: 1;
     transform: scale(1.03);
+  }
+}
+
+@keyframes tree-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes tree-drift {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  18% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    translate: var(--drift-x, 0px) -52px;
   }
 }
 

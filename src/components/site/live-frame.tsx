@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Maximize2, Minimize2, X } from "lucide-react";
@@ -36,6 +36,7 @@ export const LiveFrame = ({
 }: LiveFrameProps) => {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -79,6 +80,13 @@ export const LiveFrame = ({
     setProgress(100);
     setReady(true);
   };
+
+  // Start the film in the same commit as the click that opened the frame:
+  // mobile Safari only lets playback begin while that tap is still fresh.
+  useLayoutEffect(() => {
+    if (!open || !videoSrc) return;
+    videoRef.current?.play?.().catch(() => {});
+  }, [open, videoSrc]);
 
   useEffect(() => {
     if (!open) return;
@@ -211,6 +219,7 @@ export const LiveFrame = ({
 
             {videoSrc ? (
               <video
+                ref={videoRef}
                 src={videoSrc}
                 controls
                 autoPlay
