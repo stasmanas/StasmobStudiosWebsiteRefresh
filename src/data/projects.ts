@@ -209,6 +209,7 @@ export const projects: Project[] = [
       "/work/muze-android/g1.jpg",
       "/work/muze-android/g2.jpg",
       "/work/muze-android/g3.jpg",
+      "/work/muze-android/g4.jpg",
     ],
     galleryLayout: "stack",
     coverInViewer: false,
