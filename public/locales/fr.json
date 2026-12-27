@@ -237,7 +237,7 @@
   "project.runwayhd.tagline": "La préparation de vol pour les pilotes",
   "project.runwayhd.summary": "Une application multiplateforme Xamarin qui permet aux pilotes de préparer des routes, lire le relief et les cartes de profondeur, déposer des plans de vol et suivre leurs vols.",
   "project.runwayhd.body": "RunwayHD est un projet multiplateforme Xamarin pour les pilotes : préparer des routes, voir le relief, utiliser des cartes de profondeur et des cartes aéronautiques, déposer des plans de vol, suivre ses vols et se servir de l'appareil comme tableau de bord.\n\nNous avons livré la première version et les suivantes, aux côtés de l'équipe aviation de Zenitech et Airbox Aero.",
-  "project.whispers.date": "Mars 2017",
+  "project.whispers.date": "2015 — 2017",
   "project.whispers.tags": "Créativité · Web · Diffusion",
   "project.whispers.tagline": "Diffuser le patrimoine humain dans l'espace",
   "project.whispers.summary": "Le site et un serveur de génération de flux de transport vidéo pour la diffusion satellite DVB-S, sur Google Cloud et la stack MEAN, prêt à monter en charge.",

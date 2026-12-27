@@ -237,7 +237,7 @@
   "project.runwayhd.tagline": "Flight planning for pilots",
   "project.runwayhd.summary": "An Xamarin cross-platform app that lets pilots plan routes, read terrain and depth maps, file flight plans, track flights and use the device as a dashboard.",
   "project.runwayhd.body": "RunwayHD is an Xamarin cross-platform project for pilots: plan routes, see terrain, get and use depth maps and charts, file flight plans, track your flights and use it as a dashboard.\n\nWe made the initial release and the releases that followed, working alongside the aviation team at Zenitech and Airbox Aero.",
-  "project.whispers.date": "March 2017",
+  "project.whispers.date": "2015 — 2017",
   "project.whispers.tags": "Creativity · Web · Broadcasting",
   "project.whispers.tagline": "Broadcasting human heritage into space",
   "project.whispers.summary": "The website and a video transport-stream generation server for DVB-S satellite broadcasting, running on Google Cloud and the MEAN stack, ready to scale.",
