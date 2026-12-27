@@ -9,6 +9,8 @@ export interface ProjectText {
   body: string[];
   /** Short caption for the screenshot named by Project.galleryNoteImage. */
   galleryNote?: string;
+  /** Postscript line under the case study body; [[bracketed]] words link to Project.link. */
+  ps?: string;
 }
 
 const paragraphs = (value: string) =>
@@ -31,6 +33,7 @@ export const useProjectTexts = (): Record<string, ProjectText> => {
       tagline: t("project.trashsignal.tagline"),
       summary: t("project.trashsignal.summary"),
       body: paragraphs(t("project.trashsignal.body")),
+      ps: t("project.trashsignal.ps"),
     },
     pom: {
       date: t("project.pom.date"),

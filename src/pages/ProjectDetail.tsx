@@ -11,6 +11,24 @@ import { studio } from "@/data/studio";
 import { useCategoryNames, useProjectTexts } from "@/i18n/project-copy";
 import { localeTag, usePageMeta } from "@/lib/page-meta";
 
+/** Case-study postscripts link [[bracketed]] words to the project's own link. */
+const renderPs = (text: string, href?: string) =>
+  text.split(/(\[\[[^\]]+\]\])/g).map((part, index) =>
+    part.startsWith("[[") && href ? (
+      <a
+        key={index}
+        href={href}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="text-foreground underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+      >
+        {part.slice(2, -2)}
+      </a>
+    ) : (
+      <span key={index}>{part.startsWith("[[") ? part.slice(2, -2) : part}</span>
+    ),
+  );
+
 const ProjectDetail = () => {
   const { t, i18n } = useTranslation();
   const { slug } = useParams();
@@ -181,6 +199,11 @@ const ProjectDetail = () => {
                 {t("project.visit", { site: project.link.label })}
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+            )}
+            {text.ps && (
+              <p className="text-[15px] leading-[1.75] text-muted-foreground sm:text-base">
+                {renderPs(text.ps, project.link?.href)}
+              </p>
             )}
           </Reveal>
 

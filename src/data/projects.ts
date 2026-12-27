@@ -42,6 +42,10 @@ export const projects: Project[] = [
     client: "TrashSignal",
     category: "apps",
     featured: true,
+    link: {
+      label: "Google Play",
+      href: "https://play.google.com/store/apps/details?id=com.trashsignal.trash_signal",
+    },
     cover: "/work/trashsignal/cover.jpg",
     gallery: ["/work/trashsignal/g1.jpg", "/work/trashsignal/g2.jpg", "/work/trashsignal/g3.jpg"],
   },

@@ -201,6 +201,7 @@
   "project.trashsignal.tagline": "Bendruomenės platforma švaresnei planetai",
   "project.trashsignal.summary": "Flutter programėlė, skirta švarinti Žemę: bendruomenės srautas ir žemėlapiai, kuriuose galima pranešti apie šiukšlinas vietas ir jas tvarkyti kartu su savivaldybėmis bei bendruomenėmis.",
   "project.trashsignal.body": "TrashSignal – Flutter kelių platformų projektas, skirtas švarinti Žemę. Jis sujungia bendruomenės srautą su žemėlapiais, kuriuose galima pranešti apie šiukšlinas vietas ir jas tvarkyti.\n\nProgramėlė veikia kartu su savivaldybėmis ir bendruomenėmis, todėl pranešimas nepasilieka duomenų bazėje – jis virsta organizuotu tvarkymu. Galite padėti ir jūs.",
+  "project.trashsignal.ps": "P.S. Išbandykite beta 2.0 „Android“ įrenginiuose – gaukite ją per [[Google Play]] ir pajuskite ateities tvarkymą visame pasaulyje.",
   "project.pom.date": "2023 m. rugpjūtis",
   "project.pom.tags": "El. parduotuvė · Internetas · Sakralu",
   "project.pom.tagline": "Nepališka sakralinė parduotuvė ir istorija",
