@@ -18,6 +18,8 @@ export interface Project {
   galleryLayout?: "stack" | "masonry";
   /** Set to false when the cover is already shown large on the page and should not lead the viewer. */
   coverInViewer?: boolean;
+  /** Screenshot in the gallery that carries a short caption (copy in project.<slug>.galleryNote). */
+  galleryNoteImage?: string;
   /** Hosted copy of the project shown in a fullscreen frame instead of the screenshot viewer. */
   live?: string;
   /** Original (external) site opened from the fullscreen frame. */
@@ -207,10 +209,10 @@ export const projects: Project[] = [
       "/work/muze-android/g1.jpg",
       "/work/muze-android/g2.jpg",
       "/work/muze-android/g3.jpg",
-      "/work/muze-android/g4.jpg",
     ],
     galleryLayout: "stack",
     coverInViewer: false,
+    galleryNoteImage: "/work/muze-android/g1.jpg",
   },
   {
     slug: "appcamp-ios",

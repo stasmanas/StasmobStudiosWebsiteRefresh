@@ -82,13 +82,20 @@ const ProjectDetail = () => {
   const withCover = project.coverInViewer !== false;
   // Projects documented with a single screenshot show that one photo in the
   // viewer instead of the cover repeated as a second, near-identical step.
+  // A screenshot can carry a short caption; it doubles as the alt text and the viewer label.
+  const galleryNote = (src: string) =>
+    project.galleryNoteImage === src && text.galleryNote ? text.galleryNote : undefined;
+  const galleryAlt = (src: string, index: number) => {
+    const note = galleryNote(src);
+    return note ? `${project.title} — ${note}` : `${project.title} — ${index + 1}`;
+  };
   const viewerImages = !withCover
-    ? gallery.map((src, index) => ({ src, alt: `${project.title} — ${index + 1}` }))
+    ? gallery.map((src, index) => ({ src, alt: galleryAlt(src, index) }))
     : gallery.length === 1
-      ? [{ src: gallery[0], alt: `${project.title} — 1` }]
+      ? [{ src: gallery[0], alt: galleryAlt(gallery[0], 0) }]
       : [
           { src: project.cover, alt: project.title },
-          ...gallery.map((src, index) => ({ src, alt: `${project.title} — ${index + 1}` })),
+          ...gallery.map((src, index) => ({ src, alt: galleryAlt(src, index) })),
         ];
   const viewerOffset = withCover ? 1 : 0;
   const currentIndex = projects.findIndex((item) => item.slug === project.slug);
@@ -202,31 +209,47 @@ const ProjectDetail = () => {
           </Reveal>
           {stacked ? (
             <div className="mx-auto mt-8 flex max-w-[1040px] flex-col gap-6">
-              {gallery.map((image, index) => (
-                <Reveal key={image} delay={index * 40}>
-                  <figure className="overflow-hidden rounded-sm border border-border bg-surface">
-                    <ScreenshotButton
-                      src={image}
-                      alt={`${project.title} — ${index + 1}`}
-                      onOpen={() => setViewerIndex(index + viewerOffset)}
-                    />
-                  </figure>
-                </Reveal>
-              ))}
+              {gallery.map((image, index) => {
+                const note = galleryNote(image);
+                return (
+                  <Reveal key={image} delay={index * 40}>
+                    <figure className="overflow-hidden rounded-sm border border-border bg-surface">
+                      <ScreenshotButton
+                        src={image}
+                        alt={galleryAlt(image, index)}
+                        onOpen={() => setViewerIndex(index + viewerOffset)}
+                      />
+                      {note && (
+                        <figcaption className="border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:px-5">
+                          {note}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-6 columns-1 gap-5 sm:columns-2 lg:columns-3">
-              {gallery.map((image, index) => (
-                <Reveal key={image} delay={index * 50} className="mb-5 break-inside-avoid">
-                  <figure className="overflow-hidden rounded-sm border border-border bg-surface">
-                    <ScreenshotButton
-                      src={image}
-                      alt={`${project.title} — ${index + 1}`}
-                      onOpen={() => setViewerIndex(index + viewerOffset)}
-                    />
-                  </figure>
-                </Reveal>
-              ))}
+              {gallery.map((image, index) => {
+                const note = galleryNote(image);
+                return (
+                  <Reveal key={image} delay={index * 50} className="mb-5 break-inside-avoid">
+                    <figure className="overflow-hidden rounded-sm border border-border bg-surface">
+                      <ScreenshotButton
+                        src={image}
+                        alt={galleryAlt(image, index)}
+                        onOpen={() => setViewerIndex(index + viewerOffset)}
+                      />
+                      {note && (
+                        <figcaption className="border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                          {note}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
+                );
+              })}
             </div>
           )}
         </section>

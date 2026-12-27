@@ -7,6 +7,8 @@ export interface ProjectText {
   tagline: string;
   summary: string;
   body: string[];
+  /** Short caption for the screenshot named by Project.galleryNoteImage. */
+  galleryNote?: string;
 }
 
 const paragraphs = (value: string) =>
@@ -127,6 +129,7 @@ export const useProjectTexts = (): Record<string, ProjectText> => {
       tagline: t("project.muzeAndroid.tagline"),
       summary: t("project.muzeAndroid.summary"),
       body: paragraphs(t("project.muzeAndroid.body")),
+      galleryNote: t("project.muzeAndroid.galleryNote"),
     },
     "appcamp-ios": {
       date: t("project.appcampIos.date"),

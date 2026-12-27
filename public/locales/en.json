@@ -271,6 +271,7 @@
   "project.muzeAndroid.tagline": "An open source Android music player",
   "project.muzeAndroid.summary": "A first beta of Muze Player: a music player as simple and easy to use as possible, visually appealing and with the essential features.",
   "project.muzeAndroid.body": "We released the first beta version of Muze Player, a music player for Android. The development goals were simple: make a player as simple and easy to use as possible, visually appealing and with the essential features.\n\nA further redesign phase started afterwards, with the source opened for other developers to join.",
+  "project.muzeAndroid.galleryNote": "Last iteration",
   "project.appcampIos.date": "September 2013",
   "project.appcampIos.tags": "iOS · Contest · Mobile",
   "project.appcampIos.tagline": "A virtual dome, built with a gyroscope",
